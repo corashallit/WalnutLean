@@ -23,18 +23,18 @@ abbrev Suffix (n : Nat) := Cover n (List Nat × List Nat)
 
 /-- A suffix label can have hundreds of entries. Form a bit set once
     instead of scanning the whole list for every predecessor. -/
-private def bits : List Nat → Nat
+def stateBits : List Nat → Nat
   | [] => 0
-  | q :: qs => (1 <<< q) ||| bits qs
+  | q :: qs => (1 <<< q) ||| stateBits qs
 
-private theorem mem_bits {q : Nat} {qs : List Nat}
-    (h : (bits qs).testBit q = true) : q ∈ qs := by
+theorem stateBits_spec {q : Nat} {qs : List Nat} :
+    (stateBits qs).testBit q = true ↔ q ∈ qs := by
   induction qs with
-  | nil => simp [bits] at h
+  | nil => simp [stateBits]
   | cons t ts ih =>
-    simp only [bits, Nat.testBit_or, Bool.or_eq_true, Nat.one_shiftLeft,
-      Nat.testBit_two_pow, decide_eq_true_eq] at h
-    exact List.mem_cons.mpr (h.imp Eq.symm ih)
+    simp only [stateBits, Nat.testBit_or, Bool.or_eq_true, Nat.one_shiftLeft,
+      Nat.testBit_two_pow, decide_eq_true_eq, List.mem_cons, ih]
+    exact or_congr eq_comm Iff.rfl
 
 def suffix (A : Machine (n+1) Nat) (B : Machine n Nat) (g : Suffix n)
     (paths : List (List Bool)) : Bool :=
@@ -43,10 +43,10 @@ def suffix (A : Machine (n+1) Nat) (B : Machine n Nat) (g : Suffix n)
   g.check (fun s => s.1.contains B.start ||
       paths.any (fun p => s.2.contains (A.run (hidden n p))))
     (fun s a t =>
-      t.1.all (fun q => (bits s.1).testBit (B.step q a)) &&
+      t.1.all (fun q => (stateBits s.1).testBit (B.step q a)) &&
       t.2.all (fun q =>
-        (bits s.2).testBit (A.step q (pushBit a false)) ||
-        (bits s.2).testBit (A.step q (pushBit a true))))
+        (stateBits s.2).testBit (A.step q (pushBit a false)) ||
+        (stateBits s.2).testBit (A.step q (pushBit a true))))
 
 private def Explains (A : Machine (n+1) Nat) (B : Machine n Nat) (w : Word n)
     (s : List Nat × List Nat) : Prop :=
@@ -72,12 +72,12 @@ theorem suffix_sound {A : Machine (n+1) Nat} {B : Machine n Nat}
       simp only [List.reverse_append, List.reverse_cons, List.reverse_nil]
       constructor
       · intro q hq
-        exact h.1 _ (mem_bits (step.1 q hq))
+        exact h.1 _ (stateBits_spec.mp (step.1 q hq))
       · intro q hq
         have choice : ∃ b, A.step q (pushBit a b) ∈ s.2 := by
           rcases Bool.or_eq_true_iff.mp (step.2 q hq) with hf | ht
-          · exact ⟨false, mem_bits hf⟩
-          · exact ⟨true, mem_bits ht⟩
+          · exact ⟨false, stateBits_spec.mp hf⟩
+          · exact ⟨true, stateBits_spec.mp ht⟩
         obtain ⟨b, hb⟩ := choice
         obtain ⟨u, hu, he⟩ := h.2 _ hb
         exact ⟨pushBit a b :: u, by simp [hu], he⟩) w.reverse

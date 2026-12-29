@@ -13,26 +13,6 @@ namespace Examples.StateBound
 
 open Examples.ThueMorse Examples.Direct WalnutLean
 
-private theorem parity (n : Nat) : n = 2*(n/2) ∨ n = 2*(n/2)+1 := by omega
-
-private theorem odd_zero (n : Nat) : P 0 (2*n+1) ↔ ¬ P 0 n := by
-  unfold P
-  rw [Nat.pow_zero, show 2*n+1+1 = 2*(n+1) by omega, odd, even]
-  cases thueMorse n <;> cases thueMorse (n+1) <;> decide
-
-private theorem half (k x : Nat) : P (k+1) x ↔ P k (x/2) := by
-  rcases parity x with e | e
-  · exact (congrArg (P (k+1)) e).to_iff.trans (even_step _ _)
-  · exact (congrArg (P (k+1)) e).to_iff.trans (odd_step _ _)
-
-private theorem after_no (x : Nat) (h : ¬ P 0 x) : P 1 x := by
-  rw [half]
-  rcases parity x with e | e
-  · exact (h (e.symm ▸ yes (x/2))).elim
-  · apply Classical.byContradiction
-    intro hn
-    exact h ((congrArg (P 0) e).to_iff.mpr ((odd_zero _).mpr hn))
-
 private instance (k x : Nat) : Decidable (P k x) := by unfold P; infer_instance
 
 /-- Compute an index in the list of representatives. -/

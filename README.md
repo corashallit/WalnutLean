@@ -8,6 +8,10 @@ an AI agent.
 
 ## Examples
 
+* [Two proofs of the same projection](docs/Separation.md) asks how much
+  a choice of proof rule matters. For one family the optimal node counts
+  grow exponentially in one direction and linearly in the other.
+  [Check the result in a single file](standalone/Separation.lean).
 * [From Walnut’s FALSE to a Lean theorem](docs/H8.md) takes a one-line Walnut
   command from a paper and shows what a Lean user gets back. Try the
   [single file](standalone/Claim0.lean) or [all three commands](docs/H8-replay.md).

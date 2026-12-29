@@ -18,6 +18,7 @@ TARGETS = {
     'windows': ('Examples.Windows',),
     'both': ('Examples.Overlap', 'Examples.Recurrence'),
     'h8': ('Examples.Distribution',),
+    'separation': ('Examples.Separation',),
 }
 
 
@@ -70,6 +71,17 @@ def standalone(proof, theorem):
 
 
 def example(name, body=False):
+    if name == 'separation' and not body:
+        header = """import Std
+
+-- Two kinds of proof that a projection accepts every input.
+-- Source relation: (y = 2^r or y = 2^(r+1)) and T[x] != T[x+y].
+-- The prefix and suffix certificates use the same source and answer.
+-- The main theorem is Examples.Separation.exact_sizes near the end.
+-- https://github.com/corashallit/WalnutLean/blob/main/docs/Separation.md"""
+        results = ('exact_sizes', 'exponential', 'at100', 'via_prefix', 'via_suffix')
+        return bundle(TARGETS[name], header) + ''.join(
+            report('Examples.Separation.'+t) for t in results)
     if body or name not in ('claim0', 'prop6'):
         return bundle(TARGETS[name], '' if body else 'import Std')
     tests = ['claim0'] if name == 'claim0' else ['claim0', 'claim1', 'claim2']

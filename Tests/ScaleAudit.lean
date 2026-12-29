@@ -2,6 +2,8 @@ import Examples.StateOptimal
 import Examples.DirectConverse
 import Examples.Distances
 import Examples.ShiftUse
+import Examples.ShiftBound
+import Examples.Separation
 
 open Examples.ThueMorse
 
@@ -28,3 +30,15 @@ example (h : Nat) : Classification h := Examples.Distances.characterize h
 #print axioms Examples.ShiftUse.shift26
 #print axioms Examples.Direct.characterize
 #print axioms Examples.Distances.characterize
+#check Examples.ShiftBound.prefix_minimum
+#check Examples.ShiftBound.suffix_minimum
+#check Examples.Separation.exact_sizes
+#check Examples.Separation.at100
+#print axioms Examples.ShiftBound.prefix_minimum
+#print axioms Examples.ShiftBound.suffix_minimum
+#print axioms Examples.Separation.exact_sizes
+#print axioms Examples.Separation.at100
+#print axioms Examples.Separation.exponential
+#print axioms Examples.Separation.padding
+#print axioms Examples.Separation.via_prefix
+#print axioms Examples.Separation.via_suffix

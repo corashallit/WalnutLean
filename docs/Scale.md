@@ -9,8 +9,8 @@ def shift28 "Ax (T[x]!=T[x+268435456] | T[x]!=T[x+536870912])":
 
 Even the first comparison, taken on its own, needs **exactly 1,346,269
 states** in a minimal complete deterministic automaton reading the binary
-digits of `x` most significant first. [Lean proves the lower bound](../Examples/StateBound.lean#L114)
-and [constructs a matching machine](../Examples/StateOptimal.lean#L98).
+digits of `x` most significant first. [Lean proves the lower bound](../Examples/StateBound.lean#L134)
+and [constructs a matching machine](../Examples/StateOptimal.lean#L85).
 Changing minimization algorithms cannot make that table small.
 
 ## Leave the distance free
@@ -93,6 +93,9 @@ generator can give Lean two different proofs.
 | [Read prefixes](../WalnutLean/Projection.lean) | 3,329 | 57,793 |
 | [Read suffixes](../WalnutLean/Suffix.lean) | 29 | 58 |
 
+Both node counts are optimal. [Why the gap grows exponentially](Separation.md)
+explains the argument and gives a single Lean file to check it.
+
 A prefix records states the hidden digits can reach so far. A suffix
 records states from which a choice of hidden digits will finish successfully.
 With a nonconstant answer it can also record states from which the answer
@@ -120,7 +123,7 @@ For this question the induction works for every exponent at once.
 ## Check the claims
 
 ```sh
-lake build Examples.StateOptimal Examples.Distances Examples.DirectConverse Examples.ShiftUse
+lake build Examples.StateOptimal Examples.Distances Examples.DirectConverse Examples.ShiftBound Examples.Separation
 lake env lean Tests/ScaleAudit.lean
 ```
 

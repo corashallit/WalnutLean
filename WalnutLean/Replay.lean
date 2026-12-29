@@ -10,7 +10,7 @@ quantifiers, implications and disjunctions in the public theorem.
 
 namespace WalnutLean
 
-private theorem every_intro {n : Nat} {f : Nat → Bool}
+theorem every_intro {n : Nat} {f : Nat → Bool}
     (h : ∀ i, i < n → f i = true) : every n f = true := by
   induction n with
   | zero => rfl

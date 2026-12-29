@@ -36,6 +36,26 @@ theorem no (x : Nat) : ¬ P 0 (4*x+1) := by
     show 2*(2*x)+1+1 = 2*(2*x+1) by omega, even (2*x+1), odd, even, odd]
   exact fun h => h rfl
 
+private theorem parity (n : Nat) : n = 2*(n/2) ∨ n = 2*(n/2)+1 := by omega
+
+theorem odd_zero (n : Nat) : P 0 (2*n+1) ↔ ¬ P 0 n := by
+  unfold P
+  rw [Nat.pow_zero, show 2*n+1+1 = 2*(n+1) by omega, odd, even]
+  cases thueMorse n <;> cases thueMorse (n+1) <;> decide
+
+theorem half (k x : Nat) : P (k+1) x ↔ P k (x/2) := by
+  rcases parity x with e | e
+  · exact (congrArg (P (k+1)) e).to_iff.trans (even_step _ _)
+  · exact (congrArg (P (k+1)) e).to_iff.trans (odd_step _ _)
+
+theorem after_no (x : Nat) (h : ¬ P 0 x) : P 1 x := by
+  rw [half]
+  rcases parity x with e | e
+  · exact (h (e.symm ▸ yes (x/2))).elim
+  · apply Classical.byContradiction
+    intro hn
+    exact h ((congrArg (P 0) e).to_iff.mpr ((odd_zero _).mpr hn))
+
 private def counts : Nat → Nat × Nat
   | 0 => (1, 2)
   | n+1 => let t := counts n; (t.2, t.2 + t.1)
@@ -54,7 +74,7 @@ def representative : Nat → Nat → Nat
     if i < count (n+1) then 2 * representative (n+1) i
     else 4 * representative n (i - count (n+1)) + 1
 
-private theorem two_steps (k x : Nat) : P (k+2) (4*x+1) ↔ P k x := by
+theorem two_steps (k x : Nat) : P (k+2) (4*x+1) ↔ P k x := by
   rw [show 4*x+1 = 2*(2*x)+1 by omega, odd_step, even_step]
 
 theorem separate (n i j : Nat) (hi : i < count n) (hj : j < count n)
@@ -90,11 +110,11 @@ theorem separate (n i j : Nat) (hi : i < count n) (hj : j < count n)
       omega
 termination_by n
 
-private def zeros (w : Word 1) : Nat → Word 1
+def zeros (w : Word 1) : Nat → Word 1
   | 0 => w
   | k+1 => zeros w k ++ [blank 1]
 
-private theorem observe (w : Word 1) (r k : Nat) :
+theorem observe (w : Word 1) (r k : Nat) :
     P (r+k) (values (zeros w k) 0) ↔ P r (values w 0) := by
   induction k with
   | zero => rfl

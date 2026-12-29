@@ -95,6 +95,7 @@ class Syntax(unittest.TestCase):
 class Files(unittest.TestCase):
     def test_download(self):
         self.assertEqual(example('claim0'), (ROOT/'standalone/Claim0.lean').read_text())
+        self.assertEqual(example('separation'), (ROOT/'standalone/Separation.lean').read_text())
 
     def test_track_labels_and_missing_edges(self):
         with tempfile.TemporaryDirectory() as tmp:
