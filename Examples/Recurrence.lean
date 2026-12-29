@@ -4,7 +4,7 @@ import Examples.ThueMorse
 /-!
 # Uniform recurrence with a linear bound
 
-    Es ((k<=s & s<=k+9*l) & ~Ei (T[x+i]!=T[s+i] & i<l))
+    Es ((k<=s & s<=k+9*l) & Ai i<l => T[s+i]=T[x+i])
 
 Every length-l factor occurs with a start in [k,k+9l]. This also covers
 the empty factor. We translate the absolute start s to the shift j=s-k
@@ -20,9 +20,8 @@ theorem linear_bound (x len k : Nat) :
   obtain ⟨s, ⟨hs, hb⟩, hmatch⟩ := RecurrenceData.query k len x
   refine ⟨s-k, by omega, ?_⟩
   intro i
-  rw [show k + (s-k) = s by omega, ← same_letter (M := wordT) (by decide +kernel)]
-  exact Eq.symm (Classical.byContradiction fun ne =>
-    hmatch ⟨i.val, ne, i.isLt⟩)
+  rw [show k + (s-k) = s by omega]
+  exact (same_letter (M := wordT) (by decide +kernel) _ _).mp (hmatch i.val i.isLt)
 
 theorem tm_occurrence (k₀ len : Nat) :
     ∃ B : Nat, ∀ k : Nat, ∃ j : Nat, j < B ∧

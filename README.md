@@ -24,14 +24,14 @@ an AI agent.
 
 ## Thue–Morse has no overlaps
 
-Can two copies of a block of length `p > 0` agree **and** repeat the
-first letter once more? Look for an occurrence in the Thue–Morse word:
+Can a block of length `p > 0` occur twice in a row and repeat its
+first letter once more? Ask Walnut for a start `m` and a period `p`.
 
 ```text
-(p>=1) & ~Ex (T[x]!=T[x+p] & i<=x & x<=i+p)
+(p>=1) & Ai i<=p => T[m+i]=T[m+p+i]
 ```
 
-The last inequality includes the endpoint. Changing it to `x<i+p`
+The test `i<=p` includes the endpoint. Changing it to `i<p`
 asks about squares, which do occur. The query above has no solutions.
 
 [Read the theorem and proof](Examples/Overlap.lean) ·
@@ -45,12 +45,11 @@ theorem tm_overlap (p : Nat) (hp : 0 < p) (m : Nat) :
 
 Here `thueMorse` is defined recursively by binary digit parity. The short
 proof identifies the two-state word automaton with that definition, then
-uses the generated result for the indicated start and period. The comparison
-is with one lemma of MO 452473. The surrounding subshift results are separate.
+uses the generated result for the indicated start and period.
 
 ### Replay
 
-With [elan](https://github.com/leanprover/elan) installed:
+Start with [elan](https://github.com/leanprover/elan) installed.
 
 ```sh
 git clone https://github.com/corashallit/WalnutLean
@@ -70,17 +69,34 @@ The toolchain is pinned. The audit should list only `propext`,
 `Classical.choice` and `Quot.sound`. Replay needs neither Java nor Python.
 There is no call to an external solver during the build.
 
-### A second word proof
+### How far to the next copy?
 
 ```text
-Es ((k<=s & s<=k+9*l) & ~Ei (T[x+i]!=T[s+i] & i<l))
+Es ((k<=s & s<=k+9*l) & Ai i<l => T[s+i]=T[x+i])
 ```
 
 For every start `x`, length `l` and search position `k`, a copy starts
 between `k` and `k + 9*l` inclusive. Both examples use the
 [same proof](Examples/ThueMorse.lean) that the machine counts the parity
-of the binary digits. The query and Lean wrapper are short. The generated
-certificate and its checking cost must also be counted.
+of the binary digits.
+
+To find the best bound, leave the number of candidate starts `b` free.
+
+```text
+Ax,k Es ((k<=s & s<k+b) & Au u<l => T[s+u]=T[x+u])
+```
+
+Walnut now returns an automaton for pairs `(b,l)`. The
+[generated proof](Examples/WindowsData.lean#L214) tells us what it accepts.
+[Another Lean proof](Examples/Windows.lean) reads off the exact threshold.
+For instance, every length-34 factor starts somewhere among any 288
+consecutive positions. With only 287 positions this can fail. The same
+threshold holds all the way up to length 65.
+
+```sh
+lake build Examples.Windows
+lake env lean Tests/WindowsAudit.lean
+```
 
 ### How it works
 
@@ -102,13 +118,13 @@ certificate and its checking cost must also be counted.
 
 Tested with Python 3.12 (standard library), JDK 21 and
 [Walnut at d2ab350](https://github.com/Walnut-Theorem-Prover/Walnut/commit/d2ab35037b6b820209bea265c76bb4bf628974f0).
-From this directory with a sibling checkout of that revision:
+Run these commands with a sibling checkout of that revision.
 
 ```sh
 (cd ../Walnut && ./mvnw -Pfat-jar -Dmaven.test.skip=true package)
 python3 scripts/generate.py --walnut ../Walnut --word T \
   --namespace Examples.OverlapData \
-  '(p>=1) & ~Ex (T[x]!=T[x+p] & i<=x & x<=i+p)' -o /tmp/OverlapData.lean
+  '(p>=1) & Ai i<=p => T[m+i]=T[m+p+i]' -o /tmp/OverlapData.lean
 diff -u Examples/OverlapData.lean /tmp/OverlapData.lean
 lake env lean /tmp/OverlapData.lean
 ```

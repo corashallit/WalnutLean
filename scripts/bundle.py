@@ -15,6 +15,7 @@ TARGETS = {
     'successor': ('Examples.Successor',),
     'overlap': ('Examples.Overlap',),
     'recurrence': ('Examples.Recurrence',),
+    'windows': ('Examples.Windows',),
     'both': ('Examples.Overlap', 'Examples.Recurrence'),
     'h8': ('Examples.Distribution',),
 }
