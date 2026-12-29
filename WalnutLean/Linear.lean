@@ -39,7 +39,8 @@ theorem dot_snoc (w : Word n) (a : Col n) (ts : Terms n) :
   | cons p ts ih =>
     rcases p with ⟨i, c⟩
     simp only [dot, ih, values_snoc, Int.natCast_add, Int.natCast_mul]
-    grind
+    rw [Int.mul_add c, Int.mul_left_comm c, Int.mul_add 2]
+    omega
 
 theorem dot_nil (ts : Terms n) : dot (values []) ts = 0 := by
   induction ts with

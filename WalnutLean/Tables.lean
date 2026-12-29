@@ -16,10 +16,10 @@ structure Packed where
   data : Nat
 
 def Packed.get (p : Packed) (i : Nat) : Nat :=
-  (p.data >>> (p.bits * i)) % (1 <<< p.bits)
+  Nat.mod (Nat.shiftRight p.data (Nat.mul p.bits i)) (Nat.shiftLeft 1 p.bits)
 
 def Packed.step (p : Packed) (n : Nat) (s : Nat) (a : Col n) :=
-  p.get (s * 2^n + a.val)
+  p.get (Nat.add (Nat.mul s (Nat.pow 2 n)) a.val)
 
 /-- The outputs are a bit set indexed by states. The start state is zero. -/
 def table (n : Nat) (outputs : Nat) (edges : Packed) : Machine n Nat :=

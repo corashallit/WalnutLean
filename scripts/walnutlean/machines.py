@@ -154,5 +154,60 @@ def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
 
     initial = witness(0, root)
     graph = cover(b.arity, (0, initial), step)
-    return graph, [paths[q] for q in sorted(initial)]
+    # Only a subset of the states in each label is needed for a lift.
+    # Several passes can remove redundant paths after merging nodes.
+    for _ in range(8):
+        smaller = trim(a, b, graph)
+        if cost(smaller) >= cost(graph):
+            break
+        graph = smaller
+    return graph, [paths[q] for q in sorted(graph.nodes[0][1])]
 
+
+def cost(g: Graph):
+    return len(g.nodes), sum(len(s) for _, s in g.nodes)
+
+
+def trim(a: DFA, b: DFA, graph: Graph) -> Graph:
+    """Propagate only required witnesses backwards along incoming edges.
+
+    Start with one accepting state at each positive node. Every requirement
+    needs one preimage on each incoming edge. After saturation, merge nodes
+    when the smaller label is already supported by all incoming edges.
+    """
+    need = [set() for _ in graph.nodes]
+    pred = [[] for _ in graph.nodes]
+    todo = []
+    for i, ((q, available), row) in enumerate(zip(graph.nodes, graph.edges)):
+        if b.final[q]:
+            target = min(x for x in available if a.final[x])
+            todo.append((i, target))
+            need[i].add(target)
+        for col, j in enumerate(row):
+            pred[j].append((i, col))
+
+    for i, target in todo:
+        for j, col in pred[i]:
+            def works(y):
+                return a.rows[y][2*col] == target or a.rows[y][2*col+1] == target
+
+            if any(works(y) for y in need[j]):
+                continue
+            y = min(y for y in graph.nodes[j][1] if works(y))
+            need[j].add(y)
+            todo.append((j, y))
+
+    nodes = [(s[0], frozenset(t)) for s, t in zip(graph.nodes, need)]
+    index = defaultdict(dict)
+    for i, (q, s) in enumerate(nodes):
+        index[q].setdefault(s, i)
+    options = {q: sorted(d.items(), key=lambda p: len(p[0])) for q, d in index.items()}
+
+    def step(i, c):
+        q, _ = nodes[graph.edges[i][c]]
+        image = frozenset(a.rows[x][2*c+h] for x in need[i] for h in range(2))
+        return next(k for t, k in options[q] if t <= image)
+
+    root = next(k for t, k in options[0] if t <= nodes[0][1])
+    g = cover(b.arity, root, step)
+    return Graph([nodes[i] for i in g.nodes], g.edges)

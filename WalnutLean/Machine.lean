@@ -132,10 +132,10 @@ structure Cover (n : Nat) (S : Type) where
   edge : Nat → Col n → Nat
 
 def Cover.check (g : Cover n S) (ok : S → Bool) (next : S → Col n → S → Bool) : Bool :=
-  (0 < g.size : Bool) && every g.size fun i =>
+  (Nat.ble 1 g.size) && every g.size fun i =>
     ok (g.label i) && allCols n fun a =>
       let j := g.edge i a
-      (j < g.size : Bool) && next (g.label i) a (g.label j)
+      (Nat.ble j.succ g.size) && next (g.label i) a (g.label j)
 
 theorem Cover.induct {g : Cover n S} {ok : S → Bool} {next : S → Col n → S → Bool}
     (checked : g.check ok next = true)
@@ -143,41 +143,41 @@ theorem Cover.induct {g : Cover n S} {ok : S → Bool} {next : S → Col n → S
     (init : P [] (g.label 0))
     (step : ∀ w s a t, P w s → next s a t = true → P (w ++ [a]) t)
     (w : Word n) : ∃ s, P w s ∧ ok s = true := by
-  rw [Cover.check, Bool.and_eq_true, decide_eq_true_eq] at checked
+  rw [Cover.check, Bool.and_eq_true] at checked
   have h : ∃ i, i < g.size ∧ P w (g.label i) := by
     induction w using snocInduction with
-    | nil => exact ⟨0, checked.1, init⟩
+    | nil => exact ⟨0, Nat.le_of_ble_eq_true checked.1, init⟩
     | snoc u a ih =>
       obtain ⟨i, hi, hp⟩ := ih
       have he := allCols_spec (Bool.and_eq_true_iff.mp (every_spec checked.2 i hi)).2 a
-      simp only [Bool.and_eq_true, decide_eq_true_eq] at he
-      exact ⟨_, he.1, step _ _ _ _ hp he.2⟩
+      rw [Bool.and_eq_true] at he
+      exact ⟨_, Nat.le_of_ble_eq_true he.1, step _ _ _ _ hp he.2⟩
   obtain ⟨i, hi, hp⟩ := h
   exact ⟨_, hp, (Bool.and_eq_true_iff.mp (every_spec checked.2 i hi)).1⟩
 
 namespace Machine
 
 /-- The same checker supports equality, inclusion, and disjointness. -/
-def compare [DecidableEq Q] [DecidableEq R] (A : Machine n Q) (B : Machine n R)
+def compare [BEq Q] [BEq R] (A : Machine n Q) (B : Machine n R)
     (g : Cover n (Q × R)) (r : Bool → Bool → Bool) : Bool :=
-  decide (g.label 0 = (A.start, B.start)) &&
+  (g.label 0 == (A.start, B.start)) &&
     g.check (fun p => r (A.accept p.1) (B.accept p.2))
-      (fun p a q => decide (q = (A.step p.1 a, B.step p.2 a)))
+      (fun p a q => q == (A.step p.1 a, B.step p.2 a))
 
-theorem compare_sound [DecidableEq Q] [DecidableEq R]
+theorem compare_sound [BEq Q] [LawfulBEq Q] [BEq R] [LawfulBEq R]
     {A : Machine n Q} {B : Machine n R} {g : Cover n (Q × R)} {r : Bool → Bool → Bool}
     (h : A.compare B g r = true) (w : Word n) :
     r (A.accept (A.run w)) (B.accept (B.run w)) = true := by
-  rw [compare, Bool.and_eq_true, decide_eq_true_eq] at h
+  rw [compare, Bool.and_eq_true, beq_iff_eq] at h
   obtain ⟨s, hs, hr⟩ := Cover.induct h.2 (fun u s => s = (A.run u, B.run u))
     h.1 (by
       intro u p a q hp he
-      simp only [decide_eq_true_eq] at he
+      rw [beq_iff_eq] at he
       rw [he, hp, run_snoc, run_snoc]) w
   rwa [hs] at hr
 
 /-- Only equivalence matters here. Minimality of B is never assumed. -/
-theorem Recognizes.transfer [DecidableEq Q] [DecidableEq R]
+theorem Recognizes.transfer [BEq Q] [LawfulBEq Q] [BEq R] [LawfulBEq R]
     {A : Machine n Q} {P : Env n → Prop} (h : A.Recognizes P)
     (B : Machine n R) (g : Cover n (Q × R))
     (check : A.compare B g (· == ·) = true) : B.Recognizes P := by
