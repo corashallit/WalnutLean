@@ -1,0 +1,1 @@
+def align "An ((Old[n+1]=@0 & P[n]=@0) | (Old[n+1]=@1 & P[n]=@1))":

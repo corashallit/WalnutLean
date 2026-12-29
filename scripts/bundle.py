@@ -19,6 +19,7 @@ TARGETS = {
     'both': ('Examples.Overlap', 'Examples.Recurrence'),
     'h8': ('Examples.Distribution',),
     'separation': ('Examples.Separation',),
+    'paperfold': ('Examples.Paperfold',),
 }
 
 
@@ -72,6 +73,16 @@ def standalone(proof, theorem):
 
 
 def example(name, body=False):
+    if name == 'paperfold' and not body:
+        header = """import Std
+
+-- The two P.txt conventions for the regular paperfolding word.
+-- Old: https://cs.uwaterloo.ca/~shallit/Papers/P.txt
+-- P:   Walnut at 88536d2, Word Automata Library/P.txt
+-- Read the last namespace (Examples.Paperfold) for the application.
+-- https://github.com/corashallit/WalnutLean/blob/main/docs/Indexing.md"""
+        return bundle(TARGETS[name], header) + ''.join(
+            report('Examples.Paperfold.'+t) for t in ('align', 'differs', 'transfer', 'signed'))
     if name == 'separation' and not body:
         header = """import Std
 

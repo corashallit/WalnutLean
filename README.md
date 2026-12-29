@@ -8,6 +8,9 @@ an AI agent.
 
 ## Examples
 
+* [Which P.txt?](docs/Indexing.md) Two editions of the same word library
+  give opposite answers to a block comparison. [One Lean file](standalone/Paperfold.lean)
+  proves the exact change of indexing for every start and length.
 * [Two proofs of the same projection](docs/Separation.md) asks how much
   a choice of proof rule matters. For one family the optimal node counts
   grow exponentially in one direction and linearly in the other.
@@ -20,7 +23,8 @@ an AI agent.
 * [Thue–Morse has no overlaps](Examples/Overlap.lean) is a smaller example.
 * [Must we check a million states?](docs/Scale.md) gives a sharp Fibonacci
   state bound, a reformulation using at most 24 states per table, and
-  direct Lean proofs for comparison.
+  direct Lean proofs for comparison. You can also
+  [check the full million-state table](docs/Bulk.md).
 * [Where H8 repetitions begin](docs/H8-locations.md) gives an exact classification of
   periods and positions extending Proposition 6 of Cora and Jeffrey Shallit's
   [paper](https://arxiv.org/abs/2612.10148). This larger example has its own
