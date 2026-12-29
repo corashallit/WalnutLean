@@ -1,0 +1,11 @@
+{"file": "Papers/tm.txt", "commands": 32, "words": ["T"]}
+{"file": "Papers/rs.txt", "commands": 26, "words": ["RS"]}
+{"file": "Papers/rs2.txt", "commands": 10, "words": ["RS"]}
+{"file": "Papers/periodd.txt", "commands": 30, "words": ["PD", "T"]}
+{"file": "Papers/paperf.txt", "commands": 20, "words": ["P", "T"]}
+{"file": "Papers/paperf2.txt", "commands": 10, "words": ["PR"]}
+{"file": "Papers/fib.txt", "commands": 27, "words": ["F"]}
+{"file": "Papers/periodd.txt", "last": "T", "uses": {"rt2": ["minrt2"], "unbal2": []}, "answers": {"$unbal2(2,3)": true, "$rt2(2,3,1)": true, "$minrt2(2,3,0)": false, "$minrt2(2,3,2)": true}}
+{"file": "Papers/periodd.txt", "last": "PD", "uses": {"rt2": ["minrt2"], "unbal2": []}, "answers": {"$unbal2(2,3)": false, "$rt2(2,3,1)": false, "$minrt2(2,3,0)": true, "$minrt2(2,3,2)": false}}
+{"file": "Papers/paperf.txt", "last": "T", "uses": {"unbal2": []}, "answers": {"$unbal2(0,3)": true}}
+{"file": "Papers/paperf.txt", "last": "P", "uses": {"unbal2": []}, "answers": {"$unbal2(0,3)": false}}

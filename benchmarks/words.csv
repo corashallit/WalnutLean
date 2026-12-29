@@ -1,0 +1,5 @@
+file,comparison,stock_sha256
+VTM.txt,same,be35b7d12c790e9edd9de872d70ddc0e8891d272a7837d99bc561b754ac50bd1
+Papers/RS.txt,same,78c26c1a04b71a5c7fe82a121280b62e22d397f687d787c843f5a1dacc2567f7
+Papers/P.txt,different,65ae55d531db43d25521ba2dacfbf09482bb5fe70d2d93a395e36acf3c5e6f01
+Papers/PD.txt,same,50d4e4e222db46f3671c1d145d490431c15352464bf351ffa0588cdd664ccd3f

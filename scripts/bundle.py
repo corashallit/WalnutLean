@@ -20,6 +20,7 @@ TARGETS = {
     'h8': ('Examples.Distribution',),
     'separation': ('Examples.Separation',),
     'paperfold': ('Examples.Paperfold',),
+    'mixed': ('Examples.MixedWords',),
 }
 
 
@@ -73,6 +74,10 @@ def standalone(proof, theorem):
 
 
 def example(name, body=False):
+    if name == 'mixed' and not body:
+        return bundle(TARGETS[name]) + ''.join(
+            report('Examples.MixedWords.'+t)
+            for t in ('periodDoubling', 'balance', 'safe_rt2', 'safe_minrt2'))
     if name == 'paperfold' and not body:
         header = """import Std
 

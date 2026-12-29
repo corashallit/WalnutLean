@@ -51,6 +51,9 @@ argument about what the four states remember. This is a way a reader
 can check that a downloaded automaton implements the definition in
 their own paper.
 
+A related [three-letter example](MixedWords.md) asks what changes
+when the last comparison in a command reads a different word.
+
 ## Why one letter matters
 
 The [H8 location theorem](H8-locations.md) uses the condition
