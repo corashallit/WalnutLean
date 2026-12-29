@@ -1,0 +1,215 @@
+"""Small input fragment for binary automatic words. Lean checks the meaning
+of the elaborated formula. This parser is deliberately outside the trusted core.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import re
+
+
+@dataclass(frozen=True)
+class Sum:
+    # A variable or a decimal numeral, followed by zero or more additions.
+    parts: tuple[str, ...]
+
+    @property
+    def variables(self):
+        return {x for x in self.parts if not x.isdecimal()}
+
+    def text(self, env=None):
+        if env is None:
+            return '+'.join(self.parts)
+        return ' + '.join(env.get(x, x) for x in self.parts)
+
+
+@dataclass(frozen=True)
+class Formula:
+    op: str
+    args: tuple
+
+    @property
+    def variables(self):
+        if self.op == 'ex':
+            return self.args[1].variables - {self.args[0]}
+        if self.op == 'seq':
+            return {self.args[1], self.args[2]}
+        return set().union(*(a.variables for a in self.args))
+
+    @property
+    def children(self):
+        return tuple(a for a in self.args if isinstance(a, Formula))
+
+    def walnut(self):
+        a = self.args
+        if self.op == 'ex':
+            return f'(E{a[0]} {a[1].walnut()})'
+        if self.op == 'not':
+            return f'(~{a[0].walnut()})'
+        if self.op == 'and':
+            return f'({a[0].walnut()} & {a[1].walnut()})'
+        if self.op == 'seq':
+            op = '=' if a[3] else '!='
+            return f'({a[0]}[{a[1]}]{op}{a[0]}[{a[2]}])'
+        return f'({a[0].text()}{self.op}{a[1].text()})'
+
+    def lean(self, env: dict[str, str], seqs: dict[str, str]):
+        a = self.args
+        if self.op == 'ex':
+            v = 'x_' + a[0]
+            body = a[1].lean({**env, a[0]: v}, seqs)
+            return f'(∃ {v} : Nat, {body})'
+        if self.op == 'not':
+            return f'(¬ {a[0].lean(env, seqs)})'
+        if self.op == 'and':
+            return f'({a[0].lean(env, seqs)} ∧ {a[1].lean(env, seqs)})'
+        if self.op == 'seq':
+            s = seqs[a[0]]
+            rel = '=' if a[3] else '≠'
+            return f'({s}.get ({env[a[1]]}) {rel} {s}.get ({env[a[2]]}))'
+        rel = '≤' if self.op == '<=' else self.op
+        return f'({a[0].text(env)} {rel} {a[1].text(env)})'
+
+
+def neg(f):
+    return f.args[0] if f.op == 'not' else Formula('not', (f,))
+
+
+def conj(a, b):
+    return Formula('and', (a, b))
+
+
+def exists(name, body):
+    if name not in body.variables:
+        return body
+    return Formula('ex', (name, body))
+
+
+def compare(a, op, b):
+    if op == '!=':
+        return neg(Formula('=', (a, b)))
+    if op in ('>', '>='):
+        return Formula('<' if op == '>' else '<=', (b, a))
+    return Formula(op, (a, b))
+
+
+class Parser:
+    # Uppercase sequence names are followed by '[', quantified variables
+    # begin with a lower-case letter. See docs for the exact fragment.
+    token = re.compile(r'[A-Z][a-zA-Z0-9]*(?=\[)|[AE]|[a-z][a-z0-9]*|[0-9]+|'
+                       r'!=|<=|>=|=>|[~&|<>=+(),\[\]]')
+
+    def __init__(self, text):
+        s = ''.join(text.split())
+        self.tokens = self.token.findall(text)
+        if ''.join(self.tokens) != s or not s:
+            raise ValueError('unsupported character or empty predicate')
+        self.pos = 0
+        self.used = set(self.tokens)
+
+    def peek(self):
+        return self.tokens[self.pos] if self.pos < len(self.tokens) else None
+
+    def take(self, token=None):
+        t = self.peek()
+        if t is None or token is not None and t != token:
+            raise ValueError(f'expected {token} at token {self.pos}, got {t}')
+        self.pos += 1
+        return t
+
+    def variable(self):
+        v = self.take()
+        if not v[0].islower():
+            raise ValueError(f'expected a variable at {v}')
+        return v
+
+    def term(self):
+        parts = []
+        while True:
+            v = self.take()
+            if not v[0].islower() and not v.isdecimal():
+                raise ValueError('expected variable or natural number')
+            parts.append(str(int(v)) if v.isdecimal() else v)
+            if self.peek() != '+':
+                return Sum(tuple(parts))
+            self.take('+')
+
+    def index(self):
+        self.take('[')
+        x = self.term()
+        self.take(']')
+        return x
+
+    def sequence(self, name):
+        x = self.index()
+        op = self.take()
+        if op not in ('=', '!='):
+            raise ValueError('only equality and inequality of outputs are supported')
+        self.take(name)
+        y = self.index()
+        constraints, indices = [], []
+        for s in (x, y):
+            if len(s.parts) == 1 and s.variables:
+                v = s.parts[0]
+            else:
+                i = 0
+                while 'aux' + str(i) in self.used:
+                    i += 1
+                v = 'aux' + str(i)
+                self.used.add(v)
+                constraints.append((v, compare(Sum((v,)), '=', s)))
+            indices.append(v)
+        f = Formula('seq', (name, *indices, op == '='))
+        for v, c in reversed(constraints):
+            f = exists(v, conj(c, f))
+        return f
+
+    def atom(self):
+        t = self.peek()
+        if t == '(':
+            self.take()
+            a = self.expression()
+            self.take(')')
+            return a
+        if t == '~':
+            self.take()
+            return neg(self.atom())
+        if t in ('E', 'A'):
+            self.take()
+            names = [self.variable()]
+            while self.peek() == ',':
+                self.take()
+                names.append(self.variable())
+            f = self.expression()
+            if t == 'A':
+                f = neg(f)
+            for v in reversed(names):
+                f = exists(v, f)
+            return neg(f) if t == 'A' else f
+        if t and t[0].isupper():
+            return self.sequence(self.take())
+        left = self.term()
+        op = self.take()
+        if op not in ('=', '!=', '>=', '<=', '<', '>'):
+            raise ValueError(f'bad relation {op}')
+        return compare(left, op, self.term())
+
+    def expression(self, level=0):
+        a = self.atom()
+        priority = {'=>': 1, '|': 2, '&': 3}
+        while self.peek() in priority and priority[self.peek()] >= level:
+            op = self.take()
+            b = self.expression(priority[op] + (op != '=>'))
+            if op == '&':
+                a = conj(a, b)
+            elif op == '|':
+                a = neg(conj(neg(a), neg(b)))
+            else:
+                a = neg(conj(a, neg(b)))
+        return a
+
+    def parse(self):
+        f = self.expression()
+        if self.peek() is not None:
+            raise ValueError(f'unexpected token {self.peek()}')
+        return f
