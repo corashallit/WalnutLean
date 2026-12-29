@@ -21,6 +21,14 @@ class Sum:
         return sum(int(t.split('*')[0]) if '*' in t else 1
                    for t in self.parts if t.split('*')[-1] == variable)
 
+    @property
+    def offset(self):
+        return sum(int(t) for t in self.parts if t.isdecimal())
+
+    @property
+    def width(self):
+        return max(1+self.offset, sum(self.coeff(t) for t in self.variables))
+
     def text(self, env=None):
         if env is None:
             return '+'.join(self.parts)
@@ -80,6 +88,9 @@ class Formula:
 
     def walnut(self):
         a = self.args
+        if self.op == 'letters':
+            op = '=' if a[3] else '!='
+            return f'({a[0]}[{a[1].text()}]{op}{a[0]}[{a[2].text()}])'
         if self.op == 'ex':
             return f'(E{a[0]} {a[1].walnut()})'
         if self.op == 'not':
@@ -95,6 +106,8 @@ class Formula:
 
     def lean(self, env: dict[str, str], seqs: dict[str, str]):
         a = self.args
+        if self.op == 'letters':
+            return f'({self.pretty(env, seqs)})'
         if self.op == 'ex':
             v = 'x_' + a[0]
             body = a[1].lean({**env, a[0]: v}, seqs)
@@ -171,7 +184,8 @@ class Parser:
     token = re.compile(r'[A-Z][a-zA-Z0-9]*(?=\[)|[AE]|[a-z][a-z0-9]*|[0-9]+|'
                        r'!=|<=|>=|=>|[~&|<>=+*(),@\[\]-]')
 
-    def __init__(self, text):
+    def __init__(self, text, *, carry=False):
+        self.carry = carry
         s = ''.join(text.split())
         self.tokens = self.token.findall(text)
         if ''.join(self.tokens) != s or not s:
@@ -308,6 +322,12 @@ class Parser:
 
     def lower(self, f):
         op, args = f.op, f.args
+        if self.carry and op == 'letters':
+            left, right = args[1:3]
+            # Use the carry rule for short sums only. Large offsets and
+            # coefficients could require enormous vectors of states.
+            if max(left.width, right.width) <= 4 and left.width+right.width > 2:
+                return f
         if op in ('letters', 'output'):
             return self.lower_indices(*args)
         if op == 'lt_sub':

@@ -13,7 +13,7 @@ from .generate import Plan
 
 
 class Generalized:
-    def __init__(self, query: str, *, miniscope=False):
+    def __init__(self, query: str, *, miniscope=False, carry=False):
         parser = Parser(query)
         parser.parse()
         self.query = ' '.join(query.split())
@@ -37,7 +37,7 @@ class Generalized:
             factor = int(m[0]) // self.value
             new = name if factor == 1 else f'{factor}*{name}'
             query = query[:m.start()] + new + query[m.end():]
-        self.plan = Plan(query, miniscope=miniscope)
+        self.plan = Plan(query, miniscope=miniscope, carry=carry)
         if self.plan.root.order != (name,):
             raise ValueError('expected exactly one free parameter')
 

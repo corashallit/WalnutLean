@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 
-from bundle import example
+from bundle import example, standalone
 from generate import read_command
 from walnutlean.formula import Parser
 from walnutlean.generate import Plan, Sequence
@@ -20,6 +20,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Syntax(unittest.TestCase):
+    def test_carry(self):
+        text = 'T[i+k]=T[i+k+n]'
+        p = Plan(text, carry=True)
+        self.assertEqual(p.root.f.op, 'letters')
+        self.assertEqual(len(p.nodes), 1)
+        self.assertEqual(p.requests()[p.root.name], (text, ('i', 'k', 'n')))
+        self.assertGreater(len(Plan(text).nodes), 1)
+        self.assertEqual(Plan('T[i]=T[j]', carry=True).root.f.op, 'seq')
+        for text in ['T[x]=T[5*x]', 'T[x]=T[x+4]', 'T[x+1]=@0']:
+            self.assertNotEqual(Plan(text, carry=True).root.f.op, 'letters')
+
     def test_miniscope(self):
         p = Plan('Ey ((T[x+y]!=@0 & z=2) & y>=x)', miniscope=True)
         self.assertFalse(p.rules)  # Both conjuncts depend on y.
@@ -201,6 +212,31 @@ class Kernel(unittest.TestCase):
             return subprocess.run(['lean', '-j1', '-DautoImplicit=false', '-DwarningAsError=true',
                                    str(f)], cwd=ROOT, text=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+    @unittest.skipUnless(os.getenv('WALNUT_HOME'), 'set WALNUT_HOME for stock Walnut tests')
+    def test_carry(self):
+        home = Path(os.environ['WALNUT_HOME'])
+        words = {'T': Sequence.load(home/'Word Automata Library/T.txt')}
+        for text in ['T[i+k]=T[i+k+n]', 'T[x]!=T[2*x]', 'T[x+1]!=T[2*x+3]',
+                     'T[1]=T[3]', 'Ey (x=1 & T[x+y]=T[y])',
+                     'Ax (T[x]!=T[x+8] | T[x]!=T[x+16])']:
+            with self.subTest(query=text):
+                family = text.startswith('Ax ')
+                job = (Generalized if family else Plan)(text, miniscope=True, carry=True)
+                plan = job.plan if family else job
+                plan.run(home, words, walnut_strategy='Brz')
+                code = job.lean('Demo', words, strategy='auto')
+                self.assertIn('Carry.proves', code)
+                if family:
+                    code = standalone(code, 'Demo.query')
+                result = self.run_proof(code)
+                self.assertEqual(result.returncode, 0, result.stdout)
+                if text == 'T[x+1]!=T[2*x+3]':
+                    changed = code.replace('false m0', 'true m0')
+                    self.assertNotEqual(code, changed)
+                    result = self.run_proof(changed)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('is false', result.stdout)
 
     @unittest.skipUnless(os.getenv('WALNUT_HOME'), 'set WALNUT_HOME for stock Walnut tests')
     def test_factoring(self):

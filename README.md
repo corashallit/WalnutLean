@@ -143,7 +143,8 @@ Add `--keep build/trace` to inspect the actual commands and Walnut output.
 For larger calculations see [three options](docs/Scale.md) for generalizing
 constants, choosing Walnut’s strategy and choosing the certificate direction.
 Use [`--miniscope`](docs/Factoring.md) to move independent conditions
-outside existential quantifiers.
+outside existential quantifiers. Use [`--carry`](docs/Carry.md) to compare
+letters at short sums such as `T[i+k]=T[i+k+n]` directly.
 Pass `--word NAME=PATH` for a local word automaton. This is a small fragment
 of Walnut syntax over `msd_2`. Pass a predicate or use `--command FILE` for
 one named `def`. Use lower-case variables, decimal naturals,

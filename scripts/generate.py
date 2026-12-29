@@ -40,6 +40,8 @@ def main():
     p.add_argument('--miniscope', action='store_true',
                    help='push existential quantifiers past independent conjuncts, '
                         'then prove the original statement in Lean')
+    p.add_argument('--carry', action='store_true',
+                   help='compare letters at short sums directly with a carry certificate')
     p.add_argument('--generalize', action='store_true',
                    help='replace a common factor of additive literals by a free parameter, '
                         'then specialize the proof back to the given closed sentence')
@@ -55,7 +57,7 @@ def main():
             src = Path(path) if sep else a.walnut / 'Word Automata Library' / (name+'.txt')
             words[name] = Sequence.load(src)
         query = read_command(a.command) if a.command else a.query
-        job = (Generalized if a.generalize else Plan)(query, miniscope=a.miniscope)
+        job = (Generalized if a.generalize else Plan)(query, miniscope=a.miniscope, carry=a.carry)
         plan = job.plan if a.generalize else job
         if a.timeout <= 0:
             p.error('expected a positive --timeout')

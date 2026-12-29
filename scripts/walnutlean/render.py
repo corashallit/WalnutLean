@@ -59,6 +59,36 @@ def paths(ps):
                            for p in ps) + ']'
 
 
+def carry(word, b, order, x, y):
+    def tracks(s):
+        return [i for i, t in enumerate(order) for _ in range(s.coeff(t))]
+
+    def index(s):
+        return f'⟨{tracks(s)}, {s.offset}⟩'
+
+    def initial(s):
+        states = [0]
+        for j in range(1, s.width):
+            states.append(word.rows[states[j//2]][j % 2])
+        return tuple(states)
+
+    left, right = tracks(x), tracks(y)
+
+    def update(states, c, indices):
+        d = sum((c >> i) & 1 for i in indices)
+        return tuple(word.rows[states[j//2]][j % 2] for j in range(d, d+len(states)))
+
+    def step(p, c):
+        return b.step(p[0], c), update(p[1], c, left), update(p[2], c, right)
+
+    g = cover(len(order), (0, initial(x), initial(y)), step)
+    target, xs, ys = zip(*g.nodes)
+    cert = (f'Carry.graph {len(order)} {len(g.nodes)} {x.width} {y.width} '
+            f'{packed(target)} {packed(chain.from_iterable(xs))} '
+            f'{packed(chain.from_iterable(ys))} {packed(chain.from_iterable(g.edges))}')
+    return cert, index(x), index(y)
+
+
 def linear(target: DFA, coeffs: list[int], const: int) -> Graph:
     r = sum(map(abs, coeffs)) + abs(const) + 1
 
