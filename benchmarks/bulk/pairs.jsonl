@@ -1,0 +1,42 @@
+{"word": "T", "offset": 16, "phase": "walnut", "wall_s": 2.424, "source": 8, "answer": 13}
+{"word": "T", "offset": 16, "phase": "graph", "nodes": 9, "moves": [13, 13]}
+{"word": "T", "offset": 16, "phase": "export", "variant": "ordinary", "bytes": 3307, "wall_s": 0.009}
+{"word": "T", "offset": 16, "phase": "export", "variant": "general", "bytes": 4751, "wall_s": 0.004}
+{"word": "T", "offset": 16, "phase": "export", "variant": "short", "bytes": 4143, "wall_s": 0.004}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "ordinary", "run": 1, "wall_s": 3.003, "cpu_s": 2.43, "peak_mib": 777.0}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "general", "run": 1, "wall_s": 4.007, "cpu_s": 3.231, "peak_mib": 952.8}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "short", "run": 1, "wall_s": 3.826, "cpu_s": 3.13, "peak_mib": 937.1}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "general", "run": 2, "wall_s": 3.429, "cpu_s": 2.743, "peak_mib": 953.4}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "short", "run": 2, "wall_s": 3.936, "cpu_s": 3.071, "peak_mib": 934.2}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "ordinary", "run": 2, "wall_s": 2.8, "cpu_s": 2.222, "peak_mib": 780.8}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "short", "run": 3, "wall_s": 3.433, "cpu_s": 2.723, "peak_mib": 940.4}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "ordinary", "run": 3, "wall_s": 2.671, "cpu_s": 2.179, "peak_mib": 780.4}
+{"word": "T", "offset": 16, "phase": "lean", "variant": "general", "run": 3, "wall_s": 3.638, "cpu_s": 2.916, "peak_mib": 952.4}
+{"word": "T", "offset": 256, "phase": "walnut", "wall_s": 2.713, "source": 12, "answer": 89}
+{"word": "T", "offset": 256, "phase": "graph", "nodes": 13, "moves": [24, 24]}
+{"word": "T", "offset": 256, "phase": "export", "variant": "ordinary", "bytes": 13653, "wall_s": 0.067}
+{"word": "T", "offset": 256, "phase": "export", "variant": "general", "bytes": 7267, "wall_s": 0.005}
+{"word": "T", "offset": 256, "phase": "export", "variant": "short", "bytes": 5455, "wall_s": 0.002}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "ordinary", "run": 1, "wall_s": 7.947, "cpu_s": 6.32, "peak_mib": 884.6}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "general", "run": 1, "wall_s": 2.839, "cpu_s": 2.649, "peak_mib": 978.5}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "short", "run": 1, "wall_s": 2.368, "cpu_s": 2.331, "peak_mib": 946.5}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "general", "run": 2, "wall_s": 2.495, "cpu_s": 2.478, "peak_mib": 969.6}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "short", "run": 2, "wall_s": 2.348, "cpu_s": 2.33, "peak_mib": 946.9}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "ordinary", "run": 2, "wall_s": 4.764, "cpu_s": 4.722, "peak_mib": 887.8}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "short", "run": 3, "wall_s": 3.367, "cpu_s": 3.351, "peak_mib": 943.5}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "ordinary", "run": 3, "wall_s": 6.37, "cpu_s": 6.29, "peak_mib": 887.7}
+{"word": "T", "offset": 256, "phase": "lean", "variant": "general", "run": 3, "wall_s": 3.487, "cpu_s": 3.475, "peak_mib": 970.8}
+{"word": "T", "offset": 4096, "phase": "walnut", "wall_s": 3.132, "source": 16, "answer": 610}
+{"word": "T", "offset": 4096, "phase": "graph", "nodes": 17, "moves": [34, 34]}
+{"word": "T", "offset": 4096, "phase": "export", "variant": "ordinary", "bytes": 129335, "wall_s": 0.72}
+{"word": "T", "offset": 4096, "phase": "export", "variant": "general", "bytes": 19854, "wall_s": 0.01}
+{"word": "T", "offset": 4096, "phase": "export", "variant": "short", "bytes": 10289, "wall_s": 0.002}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "ordinary", "run": 1, "wall_s": 54.729, "cpu_s": 53.999, "peak_mib": 1158.3}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "general", "run": 1, "wall_s": 5.073, "cpu_s": 5.035, "peak_mib": 1011.8}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "short", "run": 1, "wall_s": 4.437, "cpu_s": 4.43, "peak_mib": 958.5}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "general", "run": 2, "wall_s": 5.695, "cpu_s": 5.655, "peak_mib": 1011.8}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "short", "run": 2, "wall_s": 4.49, "cpu_s": 4.482, "peak_mib": 975.2}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "ordinary", "run": 2, "wall_s": 53.074, "cpu_s": 51.403, "peak_mib": 1158.6}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "short", "run": 3, "wall_s": 2.638, "cpu_s": 2.588, "peak_mib": 975.2}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "ordinary", "run": 3, "wall_s": 49.442, "cpu_s": 47.487, "peak_mib": 1160.9}
+{"word": "T", "offset": 4096, "phase": "lean", "variant": "general", "run": 3, "wall_s": 4.926, "cpu_s": 4.732, "peak_mib": 1011.8}

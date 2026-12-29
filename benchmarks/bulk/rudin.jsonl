@@ -1,0 +1,8 @@
+{"word": "RS", "offset": 4096, "phase": "walnut", "wall_s": 6.046, "source": 19, "answer": 16384}
+{"word": "RS", "offset": 4096, "phase": "graph", "nodes": 20, "moves": [54, 55]}
+{"word": "RS", "offset": 4096, "phase": "export", "variant": "general", "bytes": 532296, "wall_s": 0.042}
+{"word": "RS", "offset": 4096, "phase": "lean", "variant": "general", "run": 1, "wall_s": 7.919, "cpu_s": 7.348, "peak_mib": 1130.2}
+{"word": "RS", "offset": 4097, "phase": "walnut", "wall_s": 14.37, "source": 97, "answer": 16388}
+{"word": "RS", "offset": 4097, "phase": "graph", "nodes": 54, "moves": [56, 57]}
+{"word": "RS", "offset": 4097, "phase": "export", "variant": "general", "bytes": 573226, "wall_s": 0.14}
+{"word": "RS", "offset": 4097, "phase": "lean", "variant": "general", "run": 1, "wall_s": 29.088, "cpu_s": 23.13, "peak_mib": 1625.5}

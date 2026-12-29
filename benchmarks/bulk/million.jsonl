@@ -1,0 +1,10 @@
+{"source": "Million", "phase": "compile", "axioms": ["Classical.choice", "Quot.sound", "propext"], "olean_bytes": 10784464, "wall_s": 73.029, "cpu_s": 72.644, "peak_mib": 3139.8}
+{"source": "Million", "phase": "replay", "run": 1, "wall_s": 9.405, "cpu_s": 9.314, "peak_mib": 2209.9}
+{"source": "Million", "phase": "replay", "run": 2, "wall_s": 9.452, "cpu_s": 9.292, "peak_mib": 2210.6}
+{"source": "Million", "phase": "replay", "run": 3, "wall_s": 10.453, "cpu_s": 10.287, "peak_mib": 2209.6}
+{"source": "Rudin18", "phase": "compile", "axioms": ["Classical.choice", "Quot.sound", "propext"], "olean_bytes": 22710504, "wall_s": 151.012, "cpu_s": 149.908, "peak_mib": 7122.0}
+{"source": "Rudin18", "phase": "replay", "run": 1, "wall_s": 14.458, "cpu_s": 14.398, "peak_mib": 4925.4}
+{"source": "Rudin18", "phase": "replay", "run": 2, "wall_s": 12.929, "cpu_s": 12.767, "peak_mib": 4926.2}
+{"source": "Rudin18", "phase": "replay", "run": 3, "wall_s": 13.571, "cpu_s": 13.397, "peak_mib": 4926.1}
+{"source": "Complete", "phase": "compile", "axioms": ["Classical.choice", "Quot.sound", "propext"], "olean_bytes": 37105392, "wall_s": 85.335, "cpu_s": 84.089, "peak_mib": 3314.3}
+{"source": "Complete", "phase": "replay", "run": 1, "wall_s": 10.93, "cpu_s": 10.817, "peak_mib": 2228.7}

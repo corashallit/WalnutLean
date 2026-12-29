@@ -13,6 +13,10 @@ digits of `x` most significant first. [Lean proves the lower bound](../Examples/
 and [constructs a matching machine](../Examples/StateOptimal.lean#L85).
 Changing minimization algorithms cannot make that table small.
 
+Need the actual 1,346,269-row table? [Check the table itself](Bulk.md).
+If the goal is just the statement about three letters, there are much
+smaller proofs.
+
 ## Leave the distance free
 
 Run this from the repository root with a built Walnut checkout.

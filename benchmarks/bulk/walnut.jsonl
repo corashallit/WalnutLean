@@ -1,0 +1,5 @@
+{"phase": "raw", "walnut": "walnut-index", "r": 20, "bytes": 849799, "total_ms": 9407, "peak_mib": 218.0, "cpu_s": 11.345, "wall_s": 11.478, "det": [46367, 28657], "minimized": [23, 28657]}
+{"phase": "raw", "walnut": "walnut-index", "r": 24, "bytes": 6292430, "total_ms": 38408, "peak_mib": 641.2, "cpu_s": 41.3, "wall_s": 43.611, "det": [317810, 196418], "minimized": [27, 196418]}
+{"phase": "raw", "walnut": "walnut-index", "r": 28, "bytes": 46161645, "total_ms": 249865, "peak_mib": 3871.6, "cpu_s": 267.289, "wall_s": 268.3, "det": [2178308, 1346269], "minimized": [31, 1346269]}
+{"phase": "raw-RS", "walnut": "walnut-index", "r": 18, "bytes": 35463988, "total_ms": 131143, "peak_mib": 1891.1, "cpu_s": 134.733, "wall_s": 149.366, "det": [1048578, 1048576], "minimized": [25, 1048576]}
+{"phase": "raw", "walnut": "Walnut-latest", "r": 24, "bytes": 6292430, "total_ms": 464126, "peak_mib": 631.7, "cpu_s": 443.817, "wall_s": 472.032, "det": [317810, 196418], "minimized": [27, 196418]}

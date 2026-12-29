@@ -28,7 +28,7 @@ def collect(roots):
     result = []
 
     def visit(mod):
-        if mod in seen or mod == 'Std':
+        if mod in seen or mod in ('Std', 'Lean.Elab.Term'):
             return
         if not re.fullmatch(r'(WalnutLean|Examples)(?:\.[A-Za-z0-9_]+)*', mod):
             raise ValueError(f'unexpected import: {mod}')

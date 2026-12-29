@@ -1,0 +1,24 @@
+{"word": "T", "offset": 4095, "phase": "walnut", "wall_s": 4.198, "source": 46, "answer": 984}
+{"word": "T", "offset": 4095, "phase": "graph", "nodes": 37, "moves": [37, 39]}
+{"word": "T", "offset": 4096, "phase": "walnut", "wall_s": 2.909, "source": 16, "answer": 610}
+{"word": "T", "offset": 4096, "phase": "graph", "nodes": 17, "moves": [34, 34]}
+{"word": "T", "offset": 4097, "phase": "walnut", "wall_s": 4.118, "source": 50, "answer": 987}
+{"word": "T", "offset": 4097, "phase": "graph", "nodes": 40, "moves": [38, 37]}
+{"word": "RS", "offset": 4095, "phase": "walnut", "wall_s": 11.879, "source": 89, "answer": 16380}
+{"word": "RS", "offset": 4095, "phase": "graph", "nodes": 51, "moves": [54, 53]}
+{"word": "RS", "offset": 4096, "phase": "walnut", "wall_s": 12.061, "source": 19, "answer": 16384}
+{"word": "RS", "offset": 4096, "phase": "graph", "nodes": 20, "moves": [54, 55]}
+{"word": "RS", "offset": 4097, "phase": "walnut", "wall_s": 12.248, "source": 97, "answer": 16388}
+{"word": "RS", "offset": 4097, "phase": "graph", "nodes": 54, "moves": [56, 57]}
+{"word": "PD", "offset": 4095, "phase": "walnut", "wall_s": 2.952, "source": 37, "answer": 25}
+{"word": "PD", "offset": 4095, "phase": "graph", "nodes": 37, "moves": [12, 13]}
+{"word": "PD", "offset": 4096, "phase": "walnut", "wall_s": 2.511, "source": 16, "answer": 27}
+{"word": "PD", "offset": 4096, "phase": "graph", "nodes": 17, "moves": [15, 7]}
+{"word": "PD", "offset": 4097, "phase": "walnut", "wall_s": 2.613, "source": 50, "answer": 27}
+{"word": "PD", "offset": 4097, "phase": "graph", "nodes": 40, "moves": [18, 13]}
+{"word": "H8", "offset": 4095, "phase": "walnut", "wall_s": 3.148, "source": 29, "answer": 27}
+{"word": "H8", "offset": 4095, "phase": "graph", "nodes": 30, "moves": [16, 15]}
+{"word": "H8", "offset": 4096, "phase": "walnut", "wall_s": 2.721, "source": 20, "answer": 64}
+{"word": "H8", "offset": 4096, "phase": "graph", "nodes": 23, "moves": [23, 19]}
+{"word": "H8", "offset": 4097, "phase": "walnut", "wall_s": 2.988, "source": 32, "answer": 27}
+{"word": "H8", "offset": 4097, "phase": "graph", "nodes": 34, "moves": [17, 13]}
