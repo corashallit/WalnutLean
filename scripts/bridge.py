@@ -19,7 +19,12 @@ FILES = {
 }
 LOCAL = ['WalnutLean/' + x for x in
          ('Digits', 'Machine', 'Projection', 'Tables', 'Linear', 'Sequence', 'Pair', 'Replay')]
-LOCAL += ['WalnutLean', 'Examples/Locations', 'Examples/HankelData', 'Examples/Hankel', 'Examples/Distribution']
+LOCAL += ['WalnutLean']
+EXAMPLES = {
+    'Claim0': ['Examples/Claim0'],
+    'HankelEight': ['Examples/Locations', 'Examples/HankelData', 'Examples/Hankel',
+                    'Examples/Distribution'],
+}
 
 
 def sources(archive, directory, port):
@@ -44,7 +49,10 @@ def main():
     p.add_argument('archive', type=Path, help='HankelEight.zip from the paper web page')
     p.add_argument('--lean', metavar='BIN', default='lean',
                    help='path to Lean 4.19.0 (original) or 4.33.1 (package default)')
+    p.add_argument('--claim0', action='store_true', help='check just the original square test')
     args = p.parse_args()
+    goal = 'Claim0' if args.claim0 else 'HankelEight'
+    examples = EXAMPLES[goal]
     lean = shutil.which(args.lean)
     if not lean:
         p.error(f'no such Lean executable: {args.lean}')
@@ -66,18 +74,22 @@ def main():
         modules = ['HankelEight/' + x for x in FILES]
         if port:
             search.append(str(ROOT / '.lake/build/lib/lean'))
-            if not (Path(search[-1]) / 'Examples/Distribution.olean').is_file():
-                p.error('first run lake build Examples.Distribution')
+            if not (Path(search[-1]) / (examples[-1]+'.olean')).is_file():
+                p.error('first run lake build ' + examples[-1].replace('/', '.'))
         else:
             # This version cannot reuse .oleans built by the newer compiler.
-            for name in LOCAL:
+            for name in LOCAL + examples:
                 dest = base / (name+'.lean')
                 dest.parent.mkdir(exist_ok=True)
                 shutil.copyfile(ROOT / (name+'.lean'), dest)
-            modules.extend(LOCAL)
-        shutil.copyfile(ROOT / 'Integration/HankelEight.lean', base / 'Proof.lean')
+            modules.extend(LOCAL + examples)
+        (base / 'Integration').mkdir()
+        for name in ('Word', goal):
+            path = f'Integration/{name}.lean'
+            shutil.copyfile(ROOT / path, base / path)
+            modules.append(f'Integration/{name}')
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(search))
-        for name in modules + ['Proof']:
+        for name in modules:
             print(f'Checking {name}', flush=True)
             subprocess.run([lean, '-j1', '-o', name+'.olean', name+'.lean'],
                            cwd=base, env=env, check=True)

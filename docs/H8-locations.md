@@ -94,8 +94,7 @@ For a completely unchanged supplement, run the same script with Lean
 and proofs in the temporary directory.
 
 ```sh
-python3 scripts/bridge.py build/HankelEight.zip \
-  --lean "$(elan which --toolchain leanprover/lean4:v4.19.0 lean)"
+ELAN_TOOLCHAIN=leanprover/lean4:v4.19.0 python3 scripts/bridge.py build/HankelEight.zip
 ```
 
 ## Regenerate with stock Walnut

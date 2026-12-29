@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Bundle a checked-in example with its local dependencies as one Lean file."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+TARGETS = {
+    'claim0': ('Examples.UseClaim0',),
+    'successor': ('Examples.Successor',),
+    'overlap': ('Examples.Overlap',),
+    'recurrence': ('Examples.Recurrence',),
+    'both': ('Examples.Overlap', 'Examples.Recurrence'),
+    'h8': ('Examples.Distribution',),
+}
+
+
+def collect(roots):
+    """Topological order for this project's plain, one-per-line imports."""
+    seen = set()
+    result = []
+
+    def visit(mod):
+        if mod in seen or mod == 'Std':
+            return
+        if not re.fullmatch(r'(WalnutLean|Examples)(?:\.[A-Za-z0-9_]+)*', mod):
+            raise ValueError(f'unexpected import: {mod}')
+        seen.add(mod)
+        code = (ROOT / (mod.replace('.', '/')+'.lean')).read_text()
+        for name in re.findall(r'^import (\S+)$', code, re.M):
+            visit(name)
+        result.append((mod, re.sub(r'^import .+\n', '', code, flags=re.M).strip()))
+
+    for name in roots:
+        visit(name)
+    return result
+
+
+def scoped(src):
+    # Generated modules use two resource settings. Limit these to each theorem
+    # in a combined file, so they never change the checking of later proofs.
+    opts = re.findall(r'^set_option (?:maxHeartbeats|maxRecDepth) [0-9]+$', src, re.M)
+    if not opts:
+        return src
+    for opt in opts:
+        src = src.replace(opt+'\n', '')
+    prefix = ''.join(opt+' in\n' for opt in opts)
+    return re.sub(r'^theorem ', prefix + 'theorem ', src, flags=re.M)
+
+
+def bundle(roots, header='import Std'):
+    modules = [f'-- {name}\n{scoped(src)}' for name, src in collect(roots)]
+    return '\n\n'.join(([header] if header else []) + modules) + '\n'
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('example', choices=TARGETS)
+    p.add_argument('-o', '--output', type=Path)
+    p.add_argument('--body', action='store_true',
+                   help='omit imports for inclusion after an existing import block')
+    a = p.parse_args()
+    text = bundle(TARGETS[a.example], '' if a.body else 'import Std')
+    if a.output:
+        a.output.write_text(text)
+    else:
+        sys.stdout.write(text)
+
+
+if __name__ == '__main__':
+    main()

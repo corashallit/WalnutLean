@@ -1,4 +1,4 @@
-import HankelEight.Auto8
+import Integration.Word
 import Examples.Distribution
 
 /-!
@@ -13,34 +13,8 @@ namespace Integration
 
 open Hankel Hankel.Auto8 WalnutLean Examples.HankelData Examples.Locations
 
-private theorem edges : ∀ q : Fin 22, ∀ b : Bool,
-    wordH8.step q.val b.toNat = (delta q b).val := by decide +kernel
-
-private theorem outputs : ∀ q : Fin 22,
-    (wordH8.output q.val : Int) = result q := by decide +kernel
-
-private theorem canonical (n : Nat) :
-    ∃ w : List Bool, w.foldl next 0 = n ∧ wordH8.state n = (trace w).val := by
-  by_cases h : n = 0
-  · subst n
-    exact ⟨[], rfl, Binary.state_zero _⟩
-  obtain ⟨w, hw, hs⟩ := canonical (n/2)
-  refine ⟨w ++ [low n], ?_, ?_⟩
-  · rw [List.foldl_append, hw, List.foldl_cons, List.foldl_nil]
-    have hh := low_split n
-    cases ht : low n <;> rw [ht] at hh <;> simpa [next] using hh
-  · have hs' := Binary.state_append wordH8_padded (n/2) (low n).toNat
-      (by cases low n <;> decide)
-    rw [low_split, hs, edges] at hs'
-    rw [trace, List.foldl_append]
-    exact hs'
-termination_by n
-decreasing_by omega
-
-/-- The packed word generates the sequence a from the paper for every n. -/
-theorem h8_eq (n : Nat) : (Examples.Hankel.H8 n : Int) = Hankel.a n := by
-  obtain ⟨w, hw, hs⟩ := canonical n
-  rw [Examples.Hankel.H8, Binary.get, hs, outputs, table_correct, hw]
+theorem h8_eq (n : Nat) : (Examples.Hankel.H8 n : Int) = Hankel.a n :=
+  word_eq (M := wordH8) (by decide +kernel) wordH8_padded n
 
 theorem paper_eq (n : Nat) : Hankel.paper n = if fold n then 1 else -1 := by
   by_cases h : n % 2 = 0
