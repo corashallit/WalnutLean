@@ -6,7 +6,15 @@ natural numbers. This research prototype uses only Lean's standard library.
 It is independent of the Walnut project and was developed with OpenAI Codex,
 an AI agent.
 
-## Start here • Thue–Morse has no overlaps
+## Two ways in
+
+* [Thue–Morse has no overlaps](Examples/Overlap.lean) is the short first example.
+* [Where H8 repetitions begin](docs/H8.md) gives an exact classification of
+  periods and positions extending Proposition 6 of Cora and Jeffrey Shallit's
+  [paper](https://arxiv.org/abs/2612.10148). This larger example has its own
+  build target. An optional bridge checks it against the original Lean supplement.
+
+## Thue–Morse has no overlaps
 
 Can two copies of a block of length `p > 0` agree **and** repeat the
 first letter once more? Look for an occurrence in the Thue–Morse word:
