@@ -1,4 +1,5 @@
 import Examples.OverlapData
+import Examples.ThueMorse
 
 /-!
 # Thue–Morse is overlap-free
@@ -16,28 +17,7 @@ LeftToSolve's MO 452473 example, written with core Lean's `Nat`.
 
 namespace Examples.Overlap
 
-open WalnutLean OverlapData
-
-/-- False on zero. Appending a one flips the parity of the digit sum. -/
-def thueMorse : Nat → Bool
-  | 0 => false
-  | n + 1 =>
-    if (n + 1) % 2 = 0 then thueMorse ((n + 1) / 2)
-    else !thueMorse ((n + 1) / 2)
-
-private theorem state_eq (n : Nat) : wordT.state n = (thueMorse n).toNat := by
-  induction n using Nat.strongRecOn with
-  | ind n ih =>
-    cases n with
-    | zero => rw [Binary.state_zero, thueMorse]; rfl
-    | succ n =>
-      rw [Binary.state, dif_neg (by omega), thueMorse, ih ((n+1)/2) (by omega)]
-      rcases (show (n+1)%2 = 0 ∨ (n+1)%2 = 1 by omega) with h | h <;>
-        rw [h] <;> cases thueMorse ((n+1)/2) <;> rfl
-
-theorem get_eq (n : Nat) : wordT.get n = (thueMorse n).toNat := by
-  rw [Binary.get, state_eq]
-  cases thueMorse n <;> rfl
+open ThueMorse OverlapData
 
 /-- Every factor of length 2p+1 has a mismatch at distance p, for p > 0. -/
 theorem tm_overlap (p : Nat) (hp : 0 < p) (m : Nat) :
@@ -49,6 +29,6 @@ theorem tm_overlap (p : Nat) (hp : 0 < p) (m : Nat) :
   apply hne
   have he := h (x - m) (by omega)
   rw [show m + (x - m) = x by omega, show m + p + (x - m) = y by omega] at he
-  rw [get_eq, get_eq, he]
+  exact (same_letter (M := wordT) (by decide +kernel) _ _).mpr he
 
 end Examples.Overlap

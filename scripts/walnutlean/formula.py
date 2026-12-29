@@ -10,17 +10,21 @@ import re
 
 @dataclass(frozen=True)
 class Sum:
-    # A variable or a decimal numeral, followed by zero or more additions.
+    # Decimal numerals, variables and positive decimal coefficients (e.g. 9*l).
     parts: tuple[str, ...]
 
     @property
     def variables(self):
-        return {x for x in self.parts if not x.isdecimal()}
+        return {x.split('*')[-1] for x in self.parts if not x.isdecimal()}
+
+    def coeff(self, variable):
+        return sum(int(t.split('*')[0]) if '*' in t else 1
+                   for t in self.parts if t.split('*')[-1] == variable)
 
     def text(self, env=None):
         if env is None:
             return '+'.join(self.parts)
-        return ' + '.join(env.get(x, x) for x in self.parts)
+        return ' + '.join(' * '.join(env.get(x, x) for x in t.split('*')) for t in self.parts)
 
 
 @dataclass(frozen=True)
@@ -97,7 +101,7 @@ class Parser:
     # Uppercase sequence names are followed by '[', quantified variables
     # begin with a lower-case letter. See docs for the exact fragment.
     token = re.compile(r'[A-Z][a-zA-Z0-9]*(?=\[)|[AE]|[a-z][a-z0-9]*|[0-9]+|'
-                       r'!=|<=|>=|=>|[~&|<>=+(),\[\]]')
+                       r'!=|<=|>=|=>|[~&|<>=+*(),\[\]]')
 
     def __init__(self, text):
         s = ''.join(text.split())
@@ -129,7 +133,14 @@ class Parser:
             v = self.take()
             if not v[0].islower() and not v.isdecimal():
                 raise ValueError('expected variable or natural number')
-            parts.append(str(int(v)) if v.isdecimal() else v)
+            if v.isdecimal():
+                v = str(int(v))
+                if self.peek() == '*':
+                    if v == '0':
+                        raise ValueError('use 0 instead of a variable with zero coefficient')
+                    self.take('*')
+                    v += '*' + self.variable()
+            parts.append(v)
             if self.peek() != '+':
                 return Sum(tuple(parts))
             self.take('+')
@@ -149,7 +160,7 @@ class Parser:
         y = self.index()
         constraints, indices = [], []
         for s in (x, y):
-            if len(s.parts) == 1 and s.variables:
+            if len(s.parts) == 1 and s.parts[0] in s.variables:
                 v = s.parts[0]
             else:
                 i = 0

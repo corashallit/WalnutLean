@@ -6,13 +6,18 @@ natural numbers. This research prototype uses only Lean's standard library.
 It is independent of the Walnut project and was developed with OpenAI Codex,
 an AI agent.
 
-## Two ways in
+## Examples
 
 * [Thue–Morse has no overlaps](Examples/Overlap.lean) is the short first example.
 * [Where H8 repetitions begin](docs/H8.md) gives an exact classification of
   periods and positions extending Proposition 6 of Cora and Jeffrey Shallit's
   [paper](https://arxiv.org/abs/2612.10148). This larger example has its own
   build target. An optional bridge checks it against the original Lean supplement.
+* [Uniform recurrence](Examples/Recurrence.lean) gives a linear bound for
+  every Thue–Morse factor, including the empty one. It implies the
+  [second MO 452473 lemma](https://github.com/lefttosolve2/open-math-agents/blob/f537c7366455f001640139997240a251744a4a48/proofs/mo-452473.lean#L202-L228).
+* [Successor](Examples/Successor.lean) contrasts a true sentence, its false
+  converse and a verified counterexample at zero.
 
 ## Thue–Morse has no overlaps
 
@@ -51,9 +56,25 @@ lake build
 lake env lean Tests/Audit.lean
 ```
 
+Run `lake env python3 scripts/test.py` to test the generator and check that
+a damaged transition, a bad witness, omitted padding and a false result
+each fail in Lean. This optional test needs Python.
+
 The toolchain is pinned. The audit should list only `propext`,
 `Classical.choice` and `Quot.sound`. Replay needs neither Java nor Python.
 There is no call to an external solver during the build.
+
+### A second word proof
+
+```text
+Es ((k<=s & s<=k+9*l) & ~Ei (T[x+i]!=T[s+i] & i<l))
+```
+
+For every start `x`, length `l` and search position `k`, a copy starts
+between `k` and `k + 9*l` inclusive. Both examples use the
+[same proof](Examples/ThueMorse.lean) that the machine counts the parity
+of the binary digits. The query and Lean wrapper are short. The generated
+certificate and its checking cost must also be counted.
 
 ### How it works
 
@@ -89,7 +110,7 @@ lake env lean /tmp/OverlapData.lean
 Add `--keep build/trace` to inspect the actual commands and Walnut output.
 Pass `--word NAME=PATH` for a local word automaton. This is a small fragment
 of Walnut syntax over `msd_2`. Use lower-case variables, decimal naturals,
-addition, comparisons, equality or inequality of two letters of the same
+addition, positive integer coefficients such as `9*l`, comparisons, equality or inequality of two letters of the same
 word, `~`, `&`, `|`, `=>`, `E` and `A`. A quantifier extends to the end
 of its parenthesized expression. For a nonconstant result the last
 `m…_spec` theorem describes the set of solutions. A constant result also

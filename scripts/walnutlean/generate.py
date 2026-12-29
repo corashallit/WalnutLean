@@ -117,7 +117,7 @@ class Node:
             cert = render.triple(n, g)
         else:
             x, y = f.args
-            coeffs = [x.parts.count(t) - y.parts.count(t) for t in order]
+            coeffs = [x.coeff(t) - y.coeff(t) for t in order]
             const = sum(int(t) for t in x.parts if t.isdecimal()) - sum(
                 int(t) for t in y.parts if t.isdecimal())
             ts = ', '.join(f'({i}, {k})' for i, k in enumerate(coeffs) if k)
@@ -132,8 +132,9 @@ class Node:
         desc = f'({", ".join(self.order)}): {self.f.walnut()}'
         spec = self.statement(seqs)
         proof = self.proof(sequences, seqs)
+        binder = "v" if self.order else "_"
         return (f'-- {desc}\ndef {self.name} := {render.render_table(self.machine)}\n\n'
-                f'theorem {self.name}_spec : {self.name}.Recognizes (fun v => {spec}) :=\n  {proof}')
+                f'theorem {self.name}_spec : {self.name}.Recognizes (fun {binder} => {spec}) :=\n  {proof}')
 
 
 class Plan:
