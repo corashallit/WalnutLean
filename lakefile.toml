@@ -1,0 +1,13 @@
+name = "WalnutLean"
+version = "0.1.0"
+defaultTargets = ["WalnutLean", "Examples"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "WalnutLean"
+
+[[lean_lib]]
+name = "Examples"
