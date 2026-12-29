@@ -177,6 +177,6 @@ theorem result : ¬ (∃ x_i : Nat, (∃ x_n : Nat, ((1 ≤ x_n) ∧ (¬ (∃ x_
 
 theorem query :
     ¬ (∃ i : Nat, ∃ n : Nat, n ≥ 1 ∧ (∀ u : Nat, u ≥ i ∧ u < i + n → wordH8.get (u) = wordH8.get (u + n))) := by
-  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result
+  walnut_query result
 
 end Examples.Claim0

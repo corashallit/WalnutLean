@@ -42,6 +42,9 @@ theorem Piece.halve {s n : Nat} {f : Nat → Bool}
 
 namespace Logic
 
+/-- Also available here when checking with the paper's Lean 4.19 toolchain. -/
+theorem lt_sub {a b c : Nat} : a < b-c ↔ a+c < b := by omega
+
 theorem all {P : Nat → Prop} : (∀ x, P x) ↔ ¬ ∃ x, ¬ P x :=
   ⟨fun h ⟨x, hn⟩ => hn (h x), fun h x => Classical.byContradiction fun hn => h ⟨x, hn⟩⟩
 
@@ -57,4 +60,14 @@ theorem disj {P Q : Prop} : (P ∨ Q) ↔ ¬ (¬ P ∧ ¬ Q) := by
     · exact .inr (Classical.byContradiction fun y => h ⟨x, y⟩)
 
 end Logic
+
+/-- Use a proof of the normalized predicate to prove the original query.
+The remaining goal is an equivalence. This includes removing the auxiliary
+variables for expressions such as `H8[u+n]` and restoring the quantifiers. -/
+scoped macro "walnut_query " h:term : tactic =>
+  `(tactic| (
+    refine Iff.mp ?_ ($h)
+    simp only [exists_eq_left, Logic.all, Logic.imp, Logic.disj,
+      Classical.not_not, ne_eq, Logic.lt_sub]))
+
 end WalnutLean

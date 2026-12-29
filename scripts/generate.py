@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sys
 
+from bundle import standalone
 from walnutlean.generate import Plan, Sequence
 
 
@@ -29,6 +30,8 @@ def main():
     p.add_argument('--namespace', default='Demo')
     p.add_argument('--output', '-o', type=Path, help='write Lean here instead of stdout')
     p.add_argument('--keep', type=Path, help='save Walnut commands, log and result files')
+    p.add_argument('--standalone', action='store_true',
+                   help='include the checker so the recipient only needs Lean')
     a = p.parse_args()
     try:
         words = {}
@@ -41,6 +44,9 @@ def main():
         plan = Plan(read_command(a.command) if a.command else a.query)
         seconds = plan.run(a.walnut, words, keep=a.keep)
         proof = plan.lean(a.namespace, words)
+        if a.standalone:
+            theorem = 'query' if len(plan.root.machine.rows) == 1 else 'query_spec'
+            proof = standalone(proof, f'{a.namespace}.{theorem}')
         print(f'Walnut took {seconds:.2f}s for {len(plan.nodes)} predicates.', file=sys.stderr)
         if a.output:
             a.output.write_text(proof, encoding='utf-8')

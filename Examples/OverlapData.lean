@@ -124,6 +124,6 @@ theorem result (u_i u_p : Nat) : ¬ ((1 ≤ u_p) ∧ (¬ (∃ x_x : Nat, (((∃ 
 
 theorem query (i p : Nat) :
     ¬ (p ≥ 1 ∧ ¬ (∃ x : Nat, (wordT.get (x) ≠ wordT.get (x + p) ∧ i ≤ x) ∧ x ≤ i + p)) := by
-  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result i p
+  walnut_query result i p
 
 end Examples.OverlapData

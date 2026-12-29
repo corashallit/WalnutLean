@@ -8,9 +8,10 @@ an AI agent.
 
 ## Examples
 
-* [Thue–Morse has no overlaps](Examples/Overlap.lean) is the short first example.
 * [From Walnut’s FALSE to a Lean theorem](docs/H8.md) takes a one-line Walnut
-  command from a paper and shows what a Lean user gets back.
+  command from a paper and shows what a Lean user gets back. Try the
+  [single file](standalone/Claim0.lean) or [all three commands](docs/H8-replay.md).
+* [Thue–Morse has no overlaps](Examples/Overlap.lean) is a smaller example.
 * [Where H8 repetitions begin](docs/H8-locations.md) gives an exact classification of
   periods and positions extending Proposition 6 of Cora and Jeffrey Shallit's
   [paper](https://arxiv.org/abs/2612.10148). This larger example has its own
@@ -61,6 +62,9 @@ lake env lean Tests/Audit.lean
 Run `lake env python3 scripts/test.py` to test the generator and check that
 a damaged transition, a bad witness, omitted padding and a false result
 each fail in Lean. This optional test needs Python.
+With a built Walnut checkout you can also run
+`WALNUT_HOME=../Walnut lake env python3 scripts/test.py` to check inputs
+against stock Walnut.
 
 The toolchain is pinned. The audit should list only `propext`,
 `Classical.choice` and `Quot.sound`. Replay needs neither Java nor Python.
@@ -109,14 +113,17 @@ diff -u Examples/OverlapData.lean /tmp/OverlapData.lean
 lake env lean /tmp/OverlapData.lean
 ```
 
+Add `--standalone` to write a proof that needs only `import Std`.
 Add `--keep build/trace` to inspect the actual commands and Walnut output.
 Pass `--word NAME=PATH` for a local word automaton. This is a small fragment
 of Walnut syntax over `msd_2`. Pass a predicate or use `--command FILE` for
 one named `def`. Use lower-case variables, decimal naturals,
-addition, positive integer coefficients such as `9*l`, comparisons, equality or
-inequality of two letters of the same
-word, `~`, `&`, `|`, `=>`, `E` and `A`. A quantifier extends to the end
-of its parenthesized expression. The public theorem is `query`
+addition, positive integer coefficients such as `9*l`, comparisons, equality
+or inequality of two letters of the same word, `~`, `&`, `|`, `=>`, `E` and `A`.
+Subtraction is limited to strict upper bounds such as `u<i+n-3`.
+As in Walnut, `&` and `|` have equal precedence, binary connectives associate
+to the left, and a quantifier extends to the end of its enclosing expression.
+The public theorem is `query`
 for a constant result and `query_spec` for a machine describing the set of
 solutions. The generator currently targets complete
 DFAOs with natural outputs and a leading-zero loop.

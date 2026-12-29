@@ -56,6 +56,6 @@ theorem result : ¬ (¬ (∃ x_y : Nat, (¬ (∃ x_x : Nat, (x_y = x_x + 1))))) 
 
 theorem query :
     ¬ (∀ y : Nat, ∃ x : Nat, y = x + 1) := by
-  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result
+  walnut_query result
 
 end Examples.FalseConvData

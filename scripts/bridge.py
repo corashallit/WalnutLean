@@ -22,6 +22,8 @@ LOCAL = ['WalnutLean/' + x for x in
 LOCAL += ['WalnutLean']
 EXAMPLES = {
     'Claim0': ['Examples/Claim0'],
+    'Proposition6': ['Examples/Claim0', 'Examples/Claim1', 'Examples/Claim2',
+                     'Examples/Proposition6'],
     'HankelEight': ['Examples/Locations', 'Examples/HankelData', 'Examples/Hankel',
                     'Examples/Distribution'],
 }
@@ -49,9 +51,14 @@ def main():
     p.add_argument('archive', type=Path, help='HankelEight.zip from the paper web page')
     p.add_argument('--lean', metavar='BIN', default='lean',
                    help='path to Lean 4.19.0 (original) or 4.33.1 (package default)')
-    p.add_argument('--claim0', action='store_true', help='check just the original square test')
+    group = p.add_mutually_exclusive_group()
+    group.add_argument('--claim0', dest='goal', action='store_const', const='Claim0',
+                       help='check just the original square test')
+    group.add_argument('--prop6', dest='goal', action='store_const', const='Proposition6',
+                       help='check all three original commands together')
+    p.set_defaults(goal='HankelEight')
     args = p.parse_args()
-    goal = 'Claim0' if args.claim0 else 'HankelEight'
+    goal = args.goal
     examples = EXAMPLES[goal]
     lean = shutil.which(args.lean)
     if not lean:

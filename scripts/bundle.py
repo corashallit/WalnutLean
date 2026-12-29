@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {
     'claim0': ('Examples.UseClaim0',),
+    'prop6': ('Examples.Proposition6',),
     'successor': ('Examples.Successor',),
     'overlap': ('Examples.Overlap',),
     'recurrence': ('Examples.Recurrence',),
@@ -57,6 +58,32 @@ def bundle(roots, header='import Std'):
     return '\n\n'.join(([header] if header else []) + modules) + '\n'
 
 
+def report(theorem):
+    return f'\n#check {theorem}\n#print axioms {theorem}\n'
+
+
+def standalone(proof, theorem):
+    """Include the checker with a freshly generated proof."""
+    code = proof.removeprefix('import WalnutLean\n\n')
+    return bundle(('WalnutLean',)) + '\n' + scoped(code) + report(theorem)
+
+
+def example(name, body=False):
+    if body or name not in ('claim0', 'prop6'):
+        return bundle(TARGETS[name], '' if body else 'import Std')
+    tests = ['claim0'] if name == 'claim0' else ['claim0', 'claim1', 'claim2']
+    commands = '\n'.join('-- ' + (ROOT/f'Examples/{c}.wal').read_text().strip() for c in tests)
+    header = f"""import Std
+
+-- From §3.5 of Cora and Jeffrey Shallit, https://arxiv.org/abs/2612.10148
+{commands}
+--
+-- Run Lean on this file to check the proof and print its statement and axioms.
+-- Generated with https://github.com/corashallit/WalnutLean"""
+    theorem = 'Examples.Claim0.query' if name == 'claim0' else 'Examples.Proposition6.checked'
+    return bundle(TARGETS[name], header) + report(theorem)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('example', choices=TARGETS)
@@ -64,7 +91,7 @@ def main():
     p.add_argument('--body', action='store_true',
                    help='omit imports for inclusion after an existing import block')
     a = p.parse_args()
-    text = bundle(TARGETS[a.example], '' if a.body else 'import Std')
+    text = example(a.example, a.body)
     if a.output:
         a.output.write_text(text)
     else:

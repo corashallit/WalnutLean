@@ -37,6 +37,8 @@ class DFA:
         """Walnut .txt numbers states from 0. The .gv specifies the track order."""
         lines = [s.strip() for s in (directory / (name + '.txt')).read_text().splitlines()
                  if s.strip() and not s.startswith('#')]
+        if not lines:
+            raise ValueError(f'{name}: empty automaton file')
         if lines in (['true'], ['false']):
             return cls.constant(len(order), lines == ['true'])
         gv = (directory / (name + '.gv')).read_text()
@@ -54,6 +56,8 @@ class DFA:
                 if len(bits) != len(order) or any(b not in ('0', '1') for b in bits):
                     raise ValueError(f'{name}: bad column {line}')
                 col = sum(int(b) << order.index(t) for t, b in zip(tracks, bits))
+                if not rows:
+                    raise ValueError(f'{name}: transition before first state')
                 if rows[-1][col] is not None:
                     raise ValueError(f'{name}: multiple transitions at {col}')
                 rows[-1][col] = int(target)
@@ -65,6 +69,8 @@ class DFA:
                 final.append(bool(out))
         if not rows:
             raise ValueError(f'{name}: no start state')
+        if any(x is not None and x not in range(len(rows)) for row in rows for x in row):
+            raise ValueError(f'{name}: transition outside state set')
         # Missing edges in a Walnut acceptor mean rejection.
         if not any(final):
             return cls.constant(len(order), False)
@@ -76,8 +82,6 @@ class DFA:
             if all(final):
                 return cls.constant(len(order), True)
         result = tuple(tuple(sink if x is None else x for x in row) for row in rows)
-        if any(x not in range(len(result)) for row in result for x in row):
-            raise ValueError(f'{name}: transition outside state set')
         return cls(len(order), result, tuple(final))
 
 
@@ -106,6 +110,52 @@ def forward(a: DFA, b: DFA) -> Graph:
                  lambda st, c: (a.step(st[0], c), b.step(st[1], c >> 1)))
 
 
+class SubsetIndex:
+    """Index each set under one member. A superset must contain that member.
+
+    Use the smallest bucket for new sets. Search all eligible buckets in a
+    lookup, returning the earliest insertion to preserve the traversal order.
+    The empty set has a dedicated bucket that is always eligible.
+    """
+
+    def __init__(self):
+        self.keys = {}
+        self.buckets = defaultdict(dict)
+        self.serial = 0
+
+    def __contains__(self, subset):
+        return subset in self.keys
+
+    def add(self, subset, value):
+        if subset in self:
+            return
+        key = min(subset, key=lambda q: len(self.buckets[q]), default=None)
+        self.keys[subset] = key
+        self.buckets[key][subset] = (self.serial, value)
+        self.serial += 1
+
+    def remove_supersets(self, s):
+        for t in [old for old in self.keys if s < old]:
+            del self.buckets[self.keys.pop(t)][t]
+
+    def first(self, s):
+        limit, found = self.serial, None
+        for key in (None, *s):
+            for t, (rank, value) in self.buckets.get(key, {}).items():
+                if rank >= limit:
+                    break
+                if t <= s:
+                    limit, found = rank, value
+                    break
+        return found
+
+    def witness(self, s):
+        hit = self.first(s)
+        if hit is None:
+            raise ValueError('no supporting set of hidden states')
+        return hit
+
+
 def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
     """Prove B is contained in the projection of A by covering reachable subsets.
 
@@ -126,8 +176,8 @@ def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
         return frozenset(a.step(s, 2 * col + h) for s in subset for h in (0, 1))
 
     root = frozenset(states)
-    minima = defaultdict(list)
-    minima[0].append(root)
+    minima = defaultdict(SubsetIndex)
+    minima[0].add(root, root)
     todo = [(0, root)]
     for q, subset in todo:
         if subset not in minima[q]:
@@ -138,21 +188,18 @@ def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
             u = b.step(q, col)
             t = image(subset, col)
             known = minima[u]
-            if any(old <= t for old in known):
+            if known.first(t) is not None:
                 continue
-            known[:] = [old for old in known if not t < old]
-            known.append(t)
+            known.remove_supersets(t)
+            known.add(t, t)
             todo.append((u, t))
-
-    def witness(q, s):
-        return next(t for t in minima[q] if t <= s)
 
     def step(st, c):
         q, subset = st
         u = b.step(q, c)
-        return u, witness(u, image(subset, c))
+        return u, minima[u].witness(image(subset, c))
 
-    initial = witness(0, root)
+    initial = minima[0].witness(root)
     graph = cover(b.arity, (0, initial), step)
     # Only a subset of the states in each label is needed for a lift.
     # Several passes can remove redundant paths after merging nodes.
@@ -186,14 +233,16 @@ def trim(a: DFA, b: DFA, graph: Graph) -> Graph:
         for col, j in enumerate(row):
             pred[j].append((i, col))
 
+    preimage = [defaultdict(set) for _ in b.alphabet]
+    for state, row in enumerate(a.rows):
+        for digit, target in enumerate(row):
+            preimage[digit >> 1][target].add(state)
     for i, target in todo:
         for j, col in pred[i]:
-            def works(y):
-                return a.rows[y][2*col] == target or a.rows[y][2*col+1] == target
-
-            if any(works(y) for y in need[j]):
+            candidates = preimage[col][target]
+            if not candidates.isdisjoint(need[j]):
                 continue
-            y = min(y for y in graph.nodes[j][1] if works(y))
+            y = min(graph.nodes[j][1] & candidates)
             need[j].add(y)
             todo.append((j, y))
 
@@ -201,13 +250,16 @@ def trim(a: DFA, b: DFA, graph: Graph) -> Graph:
     index = defaultdict(dict)
     for i, (q, s) in enumerate(nodes):
         index[q].setdefault(s, i)
-    options = {q: sorted(d.items(), key=lambda p: len(p[0])) for q, d in index.items()}
+    options = defaultdict(SubsetIndex)
+    for q, labels in index.items():
+        for s, i in sorted(labels.items(), key=lambda p: len(p[0])):
+            options[q].add(s, i)
 
     def step(i, c):
         q, _ = nodes[graph.edges[i][c]]
         image = frozenset(a.rows[x][2*c+h] for x in need[i] for h in range(2))
-        return next(k for t, k in options[q] if t <= image)
+        return options[q].witness(image)
 
-    root = next(k for t, k in options[0] if t <= nodes[0][1])
+    root = options[0].witness(nodes[0][1])
     g = cover(b.arity, root, step)
     return Graph([nodes[i] for i in g.nodes], g.edges)

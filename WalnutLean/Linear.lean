@@ -67,7 +67,7 @@ def clip (r x : Int) := max (-r) (min x r)
 
 def encode (r x : Int) : Nat := (clip r x + r).toNat
 
-private theorem decode_encode {r : Int} (hr : 0 < r) (x : Int) :
+private theorem decode_encode {r : Int} (_hr : 0 < r) (x : Int) :
     (encode r x : Int) - r = clip r x := by
   unfold encode clip
   omega

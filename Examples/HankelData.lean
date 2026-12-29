@@ -210,6 +210,6 @@ theorem m18_spec : m18.Recognizes (fun v => ((1 ≤ v 1) ∧ (¬ (∃ x_x : Nat,
 theorem query_spec : m18.Recognizes (fun v_ =>
     v_ 1 ≥ 1 ∧ ¬ (∃ x : Nat, (v_ 0 ≤ x ∧ (x + 4 < v_ 0 + v_ 1 ∨ v_ 1 < 6 ∧ x < v_ 0 + v_ 1)) ∧ wordH8.get (x) ≠ wordH8.get (x + v_ 1))) := by
   intro w
-  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using m18_spec w
+  walnut_query m18_spec w
 
 end Examples.HankelData

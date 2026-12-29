@@ -1,8 +1,13 @@
 # Reproduce the H8 example
 
-[The walkthrough](H8.md) uses one ordinary Walnut command.
-[Examples/claim0.wal](../Examples/claim0.wal) contains exactly the line from
-the paper. You can paste it into Walnut or give the file to WalnutLean.
+[The walkthrough](H8.md) uses the first command in §3.5. Each row links
+the original input to the theorem Lean checks.
+
+| Walnut command | Answer | Generated proof |
+| --- | --- | --- |
+| [claim0](../Examples/claim0.wal) | `FALSE` | [Claim0.query](../Examples/Claim0.lean#L178) |
+| [claim1](../Examples/claim1.wal) | `FALSE` | [Claim1.query](../Examples/Claim1.lean#L180) |
+| [claim2](../Examples/claim2.wal) | `TRUE` | [Claim2.query](../Examples/Claim2.lean#L204) |
 
 ## Check the saved proof
 
@@ -19,35 +24,56 @@ standard Lean axioms for both theorems.
 
 ## Give someone a single file
 
-The following command puts the checker, the proof and a short example of
-using it together in one file. The recipient only needs Lean.
+The [download](../standalone/Claim0.lean) contains the checker, the proof
+and a short example of using it. You can make the same file locally.
 
 ```sh
-python3 scripts/bundle.py claim0 -o Claim0Standalone.lean
-lean Claim0Standalone.lean
+mkdir -p build
+python3 scripts/bundle.py claim0 -o build/Claim0Standalone.lean
+diff -u standalone/Claim0.lean build/Claim0Standalone.lean
+lean build/Claim0Standalone.lean
 ```
 
 We checked this file on both Lean 4.19.0 and 4.33.1.
 
-## Make it again
+## Regenerate the proofs with Walnut
 
 Use Python 3.12 and a [built copy of stock Walnut](../README.md#regenerate-the-example-optional)
-alongside this checkout. The word can live anywhere.
+alongside this checkout. For just the square test, use `for n in 0; do`.
 
 ```sh
 mkdir -p build
 curl -fL https://cs.uwaterloo.ca/~shallit/Papers/H8.txt -o build/H8.txt
-python3 scripts/generate.py --walnut ../Walnut --word H8=build/H8.txt \
-  --command Examples/claim0.wal --namespace Examples.Claim0 \
-  --keep build/claim0-trace -o build/Claim0.lean
-diff -u Examples/Claim0.lean build/Claim0.lean
-lake env lean build/Claim0.lean
+for n in 0 1 2; do
+  python3 scripts/generate.py --walnut ../Walnut --word H8=build/H8.txt \
+    --command "Examples/claim$n.wal" --namespace "Examples.Claim$n" \
+    --keep "build/claim$n-trace" -o "build/Claim$n.lean" || break
+  diff -u "Examples/Claim$n.lean" "build/Claim$n.lean" || break
+done
 ```
 
-Open `build/claim0-trace/commands.txt` to see the 15 intermediate predicates
-we gave Walnut. Their machines are in `build/claim0-trace/Result/`.
+Open `build/claim0-trace/commands.txt` to see the 14 intermediate predicates
+and the original query. Their machines are in `build/claim0-trace/Result/`.
 For example, compare `m9.txt` and `m10.txt`. The latter is the projection
 of the former after eliminating the mismatch position.
+
+For your own queries, add `--standalone` to `generate.py` to include the
+checker in the output. This works with a new query directly, without first
+adding an example to this repository.
+
+## Check all of Proposition 6
+
+[This short proof](../Examples/Proposition6.lean) uses the three results
+together. Lean also checks that the three runs used the same word.
+
+```sh
+lake build Examples.Proposition6
+lake env lean Tests/Proposition6Audit.lean
+mkdir -p build
+python3 scripts/bundle.py prop6 -o build/Proposition6.lean
+```
+
+The last command makes a single file you can pass along.
 
 ## What the proof covers
 
@@ -65,6 +91,8 @@ mkdir -p build
 curl -fL https://cs.uwaterloo.ca/~shallit/Papers/HankelEight.zip -o build/HankelEight.zip
 python3 scripts/bridge.py build/HankelEight.zip --claim0
 ```
+
+Use `--prop6` instead of `--claim0` for [all three results](../Integration/Proposition6.lean).
 
 The script checks the hashes of `Construction.lean` and `Auto8.lean`.
 It uses their proof that the automaton computes the sequence. It imports

@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Unit tests and real rejection tests. Run with lake env python3 scripts/test.py."""
 
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 
+from bundle import example
+from generate import read_command
 from walnutlean.formula import Parser
 from walnutlean.generate import Plan, Sequence
-from walnutlean.machines import DFA, backward
+from walnutlean.machines import DFA, SubsetIndex, backward
 from walnutlean.render import packed
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +21,20 @@ class Syntax(unittest.TestCase):
     def test_precedence(self):
         self.assertEqual(Parser("Ax Ey x<y & y+1=3 => x<2").parse(),
                          Parser("Ax (Ey ((x<y & y+1=3) => x<2))").parse())
+        for raw, grouped in (
+            ("x=0 | x=1 & x=2", "(x=0 | x=1) & x=2"),
+            ("x=0 => x=1 => x=2", "(x=0 => x=1) => x=2"),
+        ):
+            self.assertEqual(Parser(raw).parse(), Parser(grouped).parse())
+
+    def test_subtraction(self):
+        plan = Plan("u<i+n-3")
+        self.assertEqual(plan.root.f, Parser("u+3<i+n").parse())
+        self.assertEqual(plan.original.pretty({v: v for v in plan.root.order}, {}),
+                         "u < i + n - 3")
+        for q in ("u<=i+n-3", "u=i+n-3", "u-3<i", "u<i-x", "u<i-1+2"):
+            with self.subTest(query=q), self.assertRaises(ValueError):
+                Plan(q)
 
     def test_free_variables(self):
         q = Plan("Ex (T[x]!=T[x+aux0] & x<9*l) | y=1")
@@ -38,12 +55,37 @@ class Syntax(unittest.TestCase):
             with self.subTest(q=q), self.assertRaises(ValueError):
                 Plan(q)
 
+    def test_command_and_surface_statement(self):
+        q = read_command(ROOT/'Examples/claim0.wal')
+        plan = Plan(q)
+        self.assertEqual(plan.root.order, ())
+        self.assertEqual(plan.requests()[plan.root.name], (q, ()))
+        self.assertIn('aux0', plan.root.f.walnut())
+        goal = plan.original.pretty({}, {'H8': 'wordH8'})
+        self.assertEqual(goal, '∃ i : Nat, ∃ n : Nat, n ≥ 1 ∧ (∀ u : Nat, '
+                               'u ≥ i ∧ u < i + n → wordH8.get (u) = wordH8.get (u + n))')
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/'bad.wal'
+            for text in ('def x "x<2"; exit;', 'def x "x<2": def y "x<3":',
+                         'eval x "x<1";', 'def x "x<1"'):
+                src.write_text(text)
+                with self.assertRaises(ValueError):
+                    read_command(src)
+
+    def test_surface_scope(self):
+        f = Plan('Ex (x=3 | x=1) & (Ay y>x => y>=x)').original
+        self.assertEqual(f.pretty({}, {}), '∃ x : Nat, (x = 3 ∨ x = 1) ∧ '
+                         '(∀ y : Nat, y > x → y ≥ x)')
+
     def test_missing_word(self):
         with self.assertRaisesRegex(ValueError, "--word"):
             Plan("T[x]=T[y]").run(ROOT, {})
 
 
 class Files(unittest.TestCase):
+    def test_download(self):
+        self.assertEqual(example('claim0'), (ROOT/'standalone/Claim0.lean').read_text())
+
     def test_track_labels_and_missing_edges(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
@@ -59,11 +101,16 @@ class Files(unittest.TestCase):
             (d/'m.txt').write_text("msd_2 msd_2\n0 0\n0 1 -> 1\n0 1 -> 1\n1 1\n")
             with self.assertRaises(ValueError):
                 DFA.load(d, "m", ("x", "y"))
+            for text in ('', 'msd_2 msd_2\n0 0 -> 0\n',
+                         'msd_2 msd_2\n0 0\n0 0 -> 1\n'):
+                (d/'m.txt').write_text(text)
+                with self.subTest(text=text), self.assertRaises(ValueError):
+                    DFA.load(d, "m", ("x", "y"))
 
     def test_bad_word(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/'T.txt'
-            for src in ("lsd_2\n0 0\n", "msd_2\n0 1\n1 -> 0\n",
+            for src in ("", "msd_2\n0 -> 0\n", "lsd_2\n0 0\n", "msd_2\n0 1\n1 -> 0\n",
                         "msd_2\n0 1\n0 -> 1\n1 -> 0\n"):
                 path.write_text(src)
                 with self.assertRaises(ValueError):
@@ -77,6 +124,22 @@ class Files(unittest.TestCase):
         self.assertEqual(packed([0, 1, 2, 3]), "⟨2, 0xe4⟩")
 
 
+class Subsets(unittest.TestCase):
+    def test_matches_linear_scan(self):
+        sets = [frozenset(i for i in range(5) if n >> i & 1) for n in range(32)]
+        index, reference = SubsetIndex(), {}
+        with self.assertRaises(ValueError):
+            index.witness(frozenset())
+        for rank, s in enumerate(reversed(sets)):
+            index.remove_supersets(s)
+            reference = {k: v for k, v in reference.items() if not s < k}
+            index.add(s, rank)
+            reference[s] = rank
+            for t in sets:
+                first = next((v for k, v in reference.items() if k <= t), None)
+                self.assertEqual(index.first(t), first)
+
+
 class Kernel(unittest.TestCase):
     """Confirm the mutations fail for the intended reason, not an import error."""
 
@@ -84,8 +147,30 @@ class Kernel(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp)/'Mutation.lean'
             f.write_text(src)
-            return subprocess.run(['lean', '-j1', str(f)], cwd=ROOT, text=True,
+            return subprocess.run(['lean', '-j1', '-DautoImplicit=false', '-DwarningAsError=true',
+                                   str(f)], cwd=ROOT, text=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+    @unittest.skipUnless(os.getenv('WALNUT_HOME'), 'set WALNUT_HOME for stock Walnut tests')
+    def test_original_predicates(self):
+        home = Path(os.environ['WALNUT_HOME'])
+        words = {'T': Sequence.load(home/'Word Automata Library/T.txt')}
+        for query, answer in (
+                ('0=0 | 0=1 & 0=1', False), ('0=1 => 0=0 => 0=1', False),
+                ('0<0+1-4', False), ('x < y-4', None),
+                ('~x!=x', True), ('T[x+1]=T[x+1]', True), ('T[2*x]=T[x]', True),
+                ('Ax Ey (y>=x & T[y]!=T[x])', True)):
+            with self.subTest(query=query):
+                used = words if 'T' in query else {}
+                plan = Plan(query)
+                plan.run(home, used)
+                machine = plan.root.machine
+                if answer is None:
+                    self.assertGreater(len(machine.rows), 1)
+                else:
+                    self.assertEqual(machine.final, (answer,))
+                result = self.run_proof(plan.lean('Demo', used))
+                self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_certificate_damage(self):
         src = (ROOT/'Examples/Padding.lean').read_text()

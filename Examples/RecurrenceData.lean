@@ -160,6 +160,6 @@ theorem result (u_k u_l u_x : Nat) : (∃ x_s : Nat, (((u_k ≤ x_s) ∧ (x_s �
 
 theorem query (k l x : Nat) :
     ∃ s : Nat, (k ≤ s ∧ s ≤ k + 9 * l) ∧ ¬ (∃ i : Nat, wordT.get (x + i) ≠ wordT.get (s + i) ∧ i < l) := by
-  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result k l x
+  walnut_query result k l x
 
 end Examples.RecurrenceData

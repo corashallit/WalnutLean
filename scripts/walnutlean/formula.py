@@ -65,6 +65,9 @@ class Formula:
             word, x, y, eq = args
             rel = '=' if eq else '≠'
             return f'{seqs[word]}.get ({x.text(env)}) {rel} {seqs[word]}.get ({y.text(env)})'
+        elif op == 'lt_sub':
+            x, y, d = args
+            return f'{x.text(env)} < {y.text(env)} - {d.text(env)}'
         else:
             rel = {'<=': '≤', '>=': '≥', '!=': '≠'}.get(op, op)
             return f'{args[0].text(env)} {rel} {args[1].text(env)}'
@@ -132,7 +135,7 @@ class Parser:
     # Uppercase sequence names are followed by '[', quantified variables
     # begin with a lower-case letter. See docs for the exact fragment.
     token = re.compile(r'[A-Z][a-zA-Z0-9]*(?=\[)|[AE]|[a-z][a-z0-9]*|[0-9]+|'
-                       r'!=|<=|>=|=>|[~&|<>=+*(),\[\]]')
+                       r'!=|<=|>=|=>|[~&|<>=+*(),\[\]-]')
 
     def __init__(self, text):
         s = ''.join(text.split())
@@ -236,14 +239,25 @@ class Parser:
         op = self.take()
         if op not in ('=', '!=', '>=', '<=', '<', '>'):
             raise ValueError(f'bad relation {op}')
-        return Formula(op, (left, self.term()))
+        right = self.term()
+        # A strict upper bound is false when the subtraction underflows,
+        # both in Walnut and for Lean's truncated subtraction on Nat.
+        if op == '<' and self.peek() == '-':
+            self.take()
+            d = self.take()
+            if not d.isdecimal():
+                raise ValueError('expected a constant offset after - in a strict upper bound')
+            return Formula('lt_sub', (left, right, Sum((str(int(d)),))))
+        return Formula(op, (left, right))
 
     def expression(self, level=0):
         a = self.atom()
-        priority = {'=>': 1, '|': 2, '&': 3}
+        # Walnut's Operator.put gives & and | equal priority and treats
+        # all three binary connectives as left-associative. Lean differs.
+        priority = {'=>': 1, '|': 2, '&': 2}
         while self.peek() in priority and priority[self.peek()] >= level:
             op = self.take()
-            b = self.expression(priority[op] + (op != '=>'))
+            b = self.expression(priority[op] + 1)
             a = Formula({'&': 'and', '|': 'or', '=>': 'imp'}[op], (a, b))
         return a
 
@@ -251,6 +265,9 @@ class Parser:
         op, args = f.op, f.args
         if op == 'letters':
             return self.lower_indices(*args)
+        if op == 'lt_sub':
+            x, y, d = args
+            return compare(Sum(x.parts+d.parts), '<', y)
         if op in ('all', 'ex'):
             body = self.lower(args[1])
             if op == 'all':
