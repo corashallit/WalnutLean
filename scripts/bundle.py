@@ -66,8 +66,9 @@ def report(theorem):
 
 def standalone(proof, theorem):
     """Include the checker with a freshly generated proof."""
-    code = proof.removeprefix('import WalnutLean\n\n')
-    return bundle(('WalnutLean',)) + '\n' + scoped(code) + report(theorem)
+    imports, code = proof.split('\n\n', 1)
+    roots = tuple(s.removeprefix('import ') for s in imports.splitlines())
+    return bundle(roots) + '\n' + scoped(code) + report(theorem)
 
 
 def example(name, body=False):

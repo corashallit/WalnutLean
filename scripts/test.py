@@ -20,6 +20,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Syntax(unittest.TestCase):
+    def test_miniscope(self):
+        p = Plan('Ey ((T[x+y]!=@0 & z=2) & y>=x)', miniscope=True)
+        self.assertFalse(p.rules)  # Both conjuncts depend on y.
+        p = Plan('Ey (z=3 & (y>=x & T[z]=@0))', miniscope=True)
+        self.assertEqual(p.rules, {'exists_and_left', 'exists_and_right'})
+        self.assertEqual(p.root.f, Parser('z=3 & ((Ey y>=x) & T[z]=@0)').parse())
+        self.assertEqual(p.root.order, ('x', 'z'))
+        self.assertNotIn('Ey', p.requests()[p.root.name][0])
+        self.assertEqual(Generalized('Ax (T[x+10]=@3)').value, 10)
+        for q in ('T[x]=@', 'T[x]=@y', 'T[x]=@-1', 'T[x]=1'):
+            with self.subTest(query=q), self.assertRaises(ValueError):
+                Plan(q)
+
     def test_generalize(self):
         g = Generalized('Ah (2*h+10<h+30-3)')
         self.assertEqual(g.value, 10)
@@ -188,6 +201,25 @@ class Kernel(unittest.TestCase):
             return subprocess.run(['lean', '-j1', '-DautoImplicit=false', '-DwarningAsError=true',
                                    str(f)], cwd=ROOT, text=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+    @unittest.skipUnless(os.getenv('WALNUT_HOME'), 'set WALNUT_HOME for stock Walnut tests')
+    def test_factoring(self):
+        home = Path(os.environ['WALNUT_HOME'])
+        words = {'T': Sequence.load(home/'Word Automata Library/T.txt')}
+        for query in ('Ey (z=3 & (y=x+1 & T[z]=@0))', 'Ax Ey (T[x+y]!=@0 & x=x)',
+                      'Ey (T[0]=@1 & y=3)'):
+            with self.subTest(query=query):
+                plan = Plan(query, miniscope=True)
+                self.assertTrue(plan.rules)
+                plan.run(home, words, walnut_strategy='Brz')
+                code = plan.lean('Demo', words, strategy='auto')
+                self.assertIn('theorem normalized', code)
+                result = self.run_proof(code)
+                self.assertEqual(result.returncode, 0, result.stdout)
+                if 'z=3' in query:
+                    wrong = code.replace('∃ y : Nat, v_ 1 = 3', '∃ y : Nat, v_ 1 = 4')
+                    self.assertNotEqual(wrong, code)
+                    self.assertNotEqual(self.run_proof(wrong).returncode, 0)
 
     @unittest.skipUnless(os.getenv('WALNUT_HOME'), 'set WALNUT_HOME for stock Walnut tests')
     def test_original_predicates(self):

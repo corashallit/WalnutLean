@@ -12,6 +12,8 @@ an AI agent.
   a choice of proof rule matters. For one family the optimal node counts
   grow exponentially in one direction and linearly in the other.
   [Check the result in a single file](standalone/Separation.lean).
+* [When both directions are expensive](docs/Factoring.md) shows how
+  moving one condition outside a quantifier can avoid both lower bounds.
 * [From Walnut’s FALSE to a Lean theorem](docs/H8.md) takes a one-line Walnut
   command from a paper and shows what a Lean user gets back. Try the
   [single file](standalone/Claim0.lean) or [all three commands](docs/H8-replay.md).
@@ -140,11 +142,14 @@ Add `--standalone` to write a proof that needs only `import Std`.
 Add `--keep build/trace` to inspect the actual commands and Walnut output.
 For larger calculations see [three options](docs/Scale.md) for generalizing
 constants, choosing Walnut’s strategy and choosing the certificate direction.
+Use [`--miniscope`](docs/Factoring.md) to move independent conditions
+outside existential quantifiers.
 Pass `--word NAME=PATH` for a local word automaton. This is a small fragment
 of Walnut syntax over `msd_2`. Pass a predicate or use `--command FILE` for
 one named `def`. Use lower-case variables, decimal naturals,
 addition, positive integer coefficients such as `9*l`, comparisons, equality
-or inequality of two letters of the same word, `~`, `&`, `|`, `=>`, `E` and `A`.
+or inequality of two letters of the same word, output tests such as
+`T[i]=@0`, `~`, `&`, `|`, `=>`, `E` and `A`.
 Subtraction is limited to strict upper bounds such as `u<i+n-3`.
 As in Walnut, `&` and `|` have equal precedence, binary connectives associate
 to the left, and a quantifier extends to the end of its enclosing expression.

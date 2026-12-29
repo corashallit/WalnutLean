@@ -16,7 +16,8 @@ STRATEGIES = ('SC', 'Brz', 'CCL', 'CCLS', 'BRZCCL', 'BRZCCLS')
 
 def run(home: Path, requests: dict[str, tuple[str, tuple[str, ...]]],
         words: dict[str, Path] | None = None, *, jar: Path | None = None,
-        keep: Path | None = None, timeout: int = 180, strategy: str | None = None):
+        keep: Path | None = None, timeout: int = 180, strategy: str | None = None,
+        apply_to: set[str] | None = None):
     """Run a batch of trusted local queries. Never reuse stale results."""
     home = home.resolve()
     jar = jar.resolve() if jar else home / 'target' / 'Walnut-all.jar'
@@ -24,7 +25,6 @@ def run(home: Path, requests: dict[str, tuple[str, tuple[str, ...]]],
         raise FileNotFoundError(f'Build Walnut first, missing {jar}')
     if strategy is not None and strategy not in STRATEGIES:
         raise ValueError('unknown Walnut determinization strategy')
-    prefix = f'[strategy * {strategy}]' if strategy else ''
     # Walnut consults its strategy map only while logging a command. With
     # the silent ';' terminator it can silently fall back to SC.
     end = '::' if strategy else ';'
@@ -34,6 +34,8 @@ def run(home: Path, requests: dict[str, tuple[str, tuple[str, ...]]],
             raise ValueError(f'bad machine name {name!r}')
         if any(c in formula for c in '";:\n\r'):
             raise ValueError('expected a single Walnut predicate')
+        use = strategy and (apply_to is None or name in apply_to)
+        prefix = f'[strategy * {strategy}]' if use else ''
         program.append(f'{prefix}def {name} "{formula}"{end}')
     script = '\n'.join(program + ['exit;', ''])
     with tempfile.TemporaryDirectory(prefix='walnutlean-') as tmp:

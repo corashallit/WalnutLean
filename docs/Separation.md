@@ -171,4 +171,5 @@ lake env python3 scripts/scale.py certificates --walnut ../Walnut --k 100 --opti
 At 26, add `--prefix` to check both directions. At 48 or 100 leave it off.
 Building the full prefix graph would defeat the point of the experiment.
 
+[What if both directions are expensive?](Factoring.md) ·
 [How a change of formula can avoid a large minimal automaton](Scale.md)

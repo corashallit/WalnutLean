@@ -36,6 +36,10 @@ class Formula:
     def variables(self):
         if self.op == 'letters':
             return self.args[1].variables | self.args[2].variables
+        if self.op == 'output':
+            return self.args[1].variables
+        if self.op == 'letter':
+            return {self.args[1]}
         if self.op in ('ex', 'all'):
             return self.args[1].variables - {self.args[0]}
         if self.op == 'seq':
@@ -61,10 +65,11 @@ class Formula:
             x = args[0].pretty(env, seqs, strength+1)
             y = args[1].pretty(env, seqs, strength)
             out = f'{x} {symbol} {y}'
-        elif op == 'letters':
+        elif op in ('letters', 'output'):
             word, x, y, eq = args
             rel = '=' if eq else '≠'
-            return f'{seqs[word]}.get ({x.text(env)}) {rel} {seqs[word]}.get ({y.text(env)})'
+            rhs = str(y) if op == 'output' else f'{seqs[word]}.get ({y.text(env)})'
+            return f'{seqs[word]}.get ({x.text(env)}) {rel} {rhs}'
         elif op == 'lt_sub':
             x, y, d = args
             return f'{x.text(env)} < {y.text(env)} - {d.text(env)}'
@@ -81,6 +86,8 @@ class Formula:
             return f'(~{a[0].walnut()})'
         if self.op == 'and':
             return f'({a[0].walnut()} & {a[1].walnut()})'
+        if self.op == 'letter':
+            return f'({a[0]}[{a[1]}]=@{a[2]})'
         if self.op == 'seq':
             op = '=' if a[3] else '!='
             return f'({a[0]}[{a[1]}]{op}{a[0]}[{a[2]}])'
@@ -96,6 +103,8 @@ class Formula:
             return f'(¬ {a[0].lean(env, seqs)})'
         if self.op == 'and':
             return f'({a[0].lean(env, seqs)} ∧ {a[1].lean(env, seqs)})'
+        if self.op == 'letter':
+            return f'({seqs[a[0]]}.get ({env[a[1]]}) = {a[2]})'
         if self.op == 'seq':
             s = seqs[a[0]]
             rel = '=' if a[3] else '≠'
@@ -123,6 +132,31 @@ def exists(name, body):
     return Formula('ex', (name, body))
 
 
+def miniscope(f, rules):
+    """Push an existential into the single conjunct that uses its variable."""
+    if f.op == 'not':
+        return neg(miniscope(f.args[0], rules))
+    if f.op == 'and':
+        return conj(*(miniscope(a, rules) for a in f.args))
+    if f.op != 'ex':
+        return f
+
+    name, body = f.args
+
+    def push(term):
+        if term.op == 'and':
+            left, right = term.args
+            if name not in left.variables:
+                rules.add('exists_and_left')
+                return conj(left, push(right))
+            if name not in right.variables:
+                rules.add('exists_and_right')
+                return conj(push(left), right)
+        return exists(name, term)
+
+    return push(miniscope(body, rules))
+
+
 def compare(a, op, b):
     if op == '!=':
         return neg(Formula('=', (a, b)))
@@ -135,7 +169,7 @@ class Parser:
     # Uppercase sequence names are followed by '[', quantified variables
     # begin with a lower-case letter. See docs for the exact fragment.
     token = re.compile(r'[A-Z][a-zA-Z0-9]*(?=\[)|[AE]|[a-z][a-z0-9]*|[0-9]+|'
-                       r'!=|<=|>=|=>|[~&|<>=+*(),\[\]-]')
+                       r'!=|<=|>=|=>|[~&|<>=+*(),@\[\]-]')
 
     def __init__(self, text):
         s = ''.join(text.split())
@@ -190,13 +224,19 @@ class Parser:
         op = self.take()
         if op not in ('=', '!='):
             raise ValueError('only equality and inequality of outputs are supported')
+        if self.peek() == '@':
+            self.take()
+            k = self.take()
+            if not k.isdecimal():
+                raise ValueError('expected a natural number after @')
+            return Formula('output', (name, x, int(k), op == '='))
         self.take(name)
         y = self.index()
         return Formula('letters', (name, x, y, op == '='))
 
     def lower_indices(self, name, x, y, eq):
         constraints, indices = [], []
-        for s in (x, y):
+        for s in (x,) if isinstance(y, int) else (x, y):
             if len(s.parts) == 1 and s.parts[0] in s.variables:
                 v = s.parts[0]
             else:
@@ -207,7 +247,12 @@ class Parser:
                 self.used.add(v)
                 constraints.append((v, compare(Sum((v,)), '=', s)))
             indices.append(v)
-        f = Formula('seq', (name, *indices, eq))
+        if isinstance(y, int):
+            f = Formula('letter', (name, *indices, y))
+            if not eq:
+                f = neg(f)
+        else:
+            f = Formula('seq', (name, *indices, eq))
         for v, c in reversed(constraints):
             f = exists(v, conj(c, f))
         return f
@@ -263,7 +308,7 @@ class Parser:
 
     def lower(self, f):
         op, args = f.op, f.args
-        if op == 'letters':
+        if op in ('letters', 'output'):
             return self.lower_indices(*args)
         if op == 'lt_sub':
             x, y, d = args

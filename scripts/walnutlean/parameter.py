@@ -13,7 +13,7 @@ from .generate import Plan
 
 
 class Generalized:
-    def __init__(self, query: str):
+    def __init__(self, query: str, *, miniscope=False):
         parser = Parser(query)
         parser.parse()
         self.query = ' '.join(query.split())
@@ -26,7 +26,7 @@ class Generalized:
         literals = [m for i, m in enumerate(matches)
                     if m[0].isdecimal() and int(m[0]) > 1
                     and parser.tokens[i+1:i+2] != ['*']
-                    and (not i or parser.tokens[i-1] != '-')]
+                    and (not i or parser.tokens[i-1] not in ('-', '@'))]
         self.value = gcd(*(int(m[0]) for m in literals))
         if self.value <= 1:
             raise ValueError('no common factor > 1 among the additive literals > 1')
@@ -37,7 +37,7 @@ class Generalized:
             factor = int(m[0]) // self.value
             new = name if factor == 1 else f'{factor}*{name}'
             query = query[:m.start()] + new + query[m.end():]
-        self.plan = Plan(query)
+        self.plan = Plan(query, miniscope=miniscope)
         if self.plan.root.order != (name,):
             raise ValueError('expected exactly one free parameter')
 

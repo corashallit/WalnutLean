@@ -37,6 +37,9 @@ def main():
     p.add_argument('--keep', type=Path, help='save Walnut commands, log and result files')
     p.add_argument('--standalone', action='store_true',
                    help='include the checker so the recipient only needs Lean')
+    p.add_argument('--miniscope', action='store_true',
+                   help='push existential quantifiers past independent conjuncts, '
+                        'then prove the original statement in Lean')
     p.add_argument('--generalize', action='store_true',
                    help='replace a common factor of additive literals by a free parameter, '
                         'then specialize the proof back to the given closed sentence')
@@ -52,7 +55,7 @@ def main():
             src = Path(path) if sep else a.walnut / 'Word Automata Library' / (name+'.txt')
             words[name] = Sequence.load(src)
         query = read_command(a.command) if a.command else a.query
-        job = Generalized(query) if a.generalize else Plan(query)
+        job = (Generalized if a.generalize else Plan)(query, miniscope=a.miniscope)
         plan = job.plan if a.generalize else job
         if a.timeout <= 0:
             p.error('expected a positive --timeout')
