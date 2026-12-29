@@ -147,4 +147,28 @@ calculation. The choice studied here is independent of that. With
 103-node suffix certificates. The large prefix entries at 48 and 100
 come from [the theorem](../Examples/Separation.lean#L43).
 
+## Did the program actually find a smallest proof?
+
+At $r=100$ you can check this for [the actual machine returned by
+Walnut](../Examples/Shift100.lean#L103). The proof names the 103-node
+graph. Lean checks that it works, that no smaller suffix graph can
+work for this machine, and that the original question has answer yes.
+The minimum concerns the number of nodes, independent of the time
+the generator spent finding them.
+
+```sh
+lake build Examples.Shift100
+lake env lean Tests/Shift100Audit.lean
+```
+
+To repeat the search, use the [pinned Walnut version](../README.md#regenerate-the-example-optional).
+This also checks that the generated proof matches the saved file.
+
+```sh
+lake env python3 scripts/scale.py certificates --walnut ../Walnut --k 100 --optimal
+```
+
+At 26, add `--prefix` to check both directions. At 48 or 100 leave it off.
+Building the full prefix graph would defeat the point of the experiment.
+
 [How a change of formula can avoid a large minimal automaton](Scale.md)
