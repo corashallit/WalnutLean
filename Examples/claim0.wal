@@ -1,0 +1,1 @@
+def claim0 "Ei,n n>=1 & Au (u>=i & u<i+n) => H8[u]=H8[u+n]":

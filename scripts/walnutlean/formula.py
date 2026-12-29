@@ -34,7 +34,9 @@ class Formula:
 
     @property
     def variables(self):
-        if self.op == 'ex':
+        if self.op == 'letters':
+            return self.args[1].variables | self.args[2].variables
+        if self.op in ('ex', 'all'):
             return self.args[1].variables - {self.args[0]}
         if self.op == 'seq':
             return {self.args[1], self.args[2]}
@@ -43,6 +45,30 @@ class Formula:
     @property
     def children(self):
         return tuple(a for a in self.args if isinstance(a, Formula))
+
+    def pretty(self, env, seqs, precedence=0):
+        """Show the original indices and quantifiers in a public Lean theorem."""
+        args, op = self.args, self.op
+        if op in ('all', 'ex'):
+            v = lean_name(args[0])
+            binder = '∀' if op == 'all' else '∃'
+            body = args[1].pretty({**env, args[0]: v}, seqs)
+            out, strength = f'{binder} {v} : Nat, {body}', 0
+        elif op == 'not':
+            out, strength = '¬ ' + args[0].pretty(env, seqs, 4), 4
+        elif op in ('and', 'or', 'imp'):
+            symbol, strength = {'and': ('∧', 3), 'or': ('∨', 2), 'imp': ('→', 1)}[op]
+            x = args[0].pretty(env, seqs, strength+1)
+            y = args[1].pretty(env, seqs, strength)
+            out = f'{x} {symbol} {y}'
+        elif op == 'letters':
+            word, x, y, eq = args
+            rel = '=' if eq else '≠'
+            return f'{seqs[word]}.get ({x.text(env)}) {rel} {seqs[word]}.get ({y.text(env)})'
+        else:
+            rel = {'<=': '≤', '>=': '≥', '!=': '≠'}.get(op, op)
+            return f'{args[0].text(env)} {rel} {args[1].text(env)}'
+        return f'({out})' if strength < precedence else out
 
     def walnut(self):
         a = self.args
@@ -73,6 +99,11 @@ class Formula:
             return f'({s}.get ({env[a[1]]}) {rel} {s}.get ({env[a[2]]}))'
         rel = '≤' if self.op == '<=' else self.op
         return f'({a[0].text(env)} {rel} {a[1].text(env)})'
+
+
+def lean_name(name):
+    # Avoid shadowing Lean keywords or declarations used in the proof.
+    return name if len(name) == 1 else 'n_' + name
 
 
 def neg(f):
@@ -158,6 +189,9 @@ class Parser:
             raise ValueError('only equality and inequality of outputs are supported')
         self.take(name)
         y = self.index()
+        return Formula('letters', (name, x, y, op == '='))
+
+    def lower_indices(self, name, x, y, eq):
         constraints, indices = [], []
         for s in (x, y):
             if len(s.parts) == 1 and s.parts[0] in s.variables:
@@ -170,7 +204,7 @@ class Parser:
                 self.used.add(v)
                 constraints.append((v, compare(Sum((v,)), '=', s)))
             indices.append(v)
-        f = Formula('seq', (name, *indices, op == '='))
+        f = Formula('seq', (name, *indices, eq))
         for v, c in reversed(constraints):
             f = exists(v, conj(c, f))
         return f
@@ -184,26 +218,25 @@ class Parser:
             return a
         if t == '~':
             self.take()
-            return neg(self.atom())
-        if t in ('E', 'A'):
+            return Formula('not', (self.atom(),))
+        if t in ('E', 'A') and self.tokens[self.pos+1:self.pos+2] != ['[']:
             self.take()
             names = [self.variable()]
             while self.peek() == ',':
                 self.take()
                 names.append(self.variable())
             f = self.expression()
-            if t == 'A':
-                f = neg(f)
             for v in reversed(names):
-                f = exists(v, f)
-            return neg(f) if t == 'A' else f
+                if v in f.variables:
+                    f = Formula('all' if t == 'A' else 'ex', (v, f))
+            return f
         if t and t[0].isupper():
             return self.sequence(self.take())
         left = self.term()
         op = self.take()
         if op not in ('=', '!=', '>=', '<=', '<', '>'):
             raise ValueError(f'bad relation {op}')
-        return compare(left, op, self.term())
+        return Formula(op, (left, self.term()))
 
     def expression(self, level=0):
         a = self.atom()
@@ -211,16 +244,30 @@ class Parser:
         while self.peek() in priority and priority[self.peek()] >= level:
             op = self.take()
             b = self.expression(priority[op] + (op != '=>'))
-            if op == '&':
-                a = conj(a, b)
-            elif op == '|':
-                a = neg(conj(neg(a), neg(b)))
-            else:
-                a = neg(conj(a, neg(b)))
+            a = Formula({'&': 'and', '|': 'or', '=>': 'imp'}[op], (a, b))
         return a
+
+    def lower(self, f):
+        op, args = f.op, f.args
+        if op == 'letters':
+            return self.lower_indices(*args)
+        if op in ('all', 'ex'):
+            body = self.lower(args[1])
+            if op == 'all':
+                return neg(exists(args[0], neg(body)))
+            return exists(args[0], body)
+        if op == 'not':
+            return neg(self.lower(args[0]))
+        if op in ('and', 'or', 'imp'):
+            a, b = map(self.lower, args)
+            if op == 'and':
+                return conj(a, b)
+            return neg(conj(neg(a) if op == 'or' else a, neg(b)))
+        return compare(args[0], op, args[1])
 
     def parse(self):
         f = self.expression()
         if self.peek() is not None:
             raise ValueError(f'unexpected token {self.peek()}')
-        return f
+        self.original = f
+        return self.lower(f)

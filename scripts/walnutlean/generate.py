@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from . import render, walnut
-from .formula import Formula, Parser
+from .formula import Formula, Parser, lean_name
 from .machines import DFA, cover
 
 
@@ -62,6 +62,25 @@ def remap(order, suborder):
     return code, select
 
 
+def check(cert: str, kind='compare'):
+    # Projection can have many more hidden-state transitions than visible
+    # edges. Keep each kernel reduction local with separate auxiliary lemmas.
+    match = re.match(r'(?:pair|triple|lower)Cover (\d+) (\d+) ', cert)
+    arity, rows = map(int, match.groups())
+    budget = 600 if kind == 'backward' else 3200
+    depth = ((rows * (1 << arity) - 1) // budget).bit_length()
+    if not depth:
+        return '(by decide +kernel)'
+    heads = {'compare': 'Machine.compare', 'forward': 'Machine.forward Machine.compare',
+             'backward': 'Machine.backward'}
+    lines = ['(by', f'unfold {heads[kind]} Cover.check']
+    lines += ['refine Bool.and_eq_true_iff.mpr ⟨by decide +kernel, ?_⟩'] * (
+        3 if kind == 'forward' else 2)
+    lines += ['apply pieces'] + ['all_goals apply Piece.halve'] * depth
+    lines.append('all_goals as_aux_lemma => decide +kernel)')
+    return '\n      '.join(lines)
+
+
 @dataclass
 class Node:
     name: str
@@ -80,7 +99,7 @@ class Node:
             (ch,) = self.children
             up, lo, ps = render.project(ch.machine, b)
             return (f'{ch.name}_spec.project {self.name}\n    ({up})\n'
-                    f'    ({lo})\n    {ps} (by decide +kernel) (by decide +kernel)')
+                    f'    ({lo})\n    {ps} {check(up, "forward")} {check(lo, "backward")}')
         if f.op == 'not':
             (ch,) = self.children
             g = cover(n, (0, 0), lambda s, c: (ch.machine.step(s[0], c), b.step(s[1], c)))
@@ -126,7 +145,7 @@ class Node:
             return (f'by\n  have h := (Linear.recognizes (n := {n}) .{op} [{ts}] ({const})).transfer '
                     f'{self.name}\n    ({cert}) (by decide +kernel)\n'
                     '  intro w\n  rw [h w]\n  simp [Linear.test, Terms.dot] <;> omega')
-        return f'{source}.transfer {self.name}\n    ({cert}) (by decide +kernel)'
+        return f'{source}.transfer {self.name}\n    ({cert}) {check(cert)}'
 
     def output(self, sequences, seqs):
         desc = f'({", ".join(self.order)}): {self.f.walnut()}'
@@ -141,7 +160,9 @@ class Plan:
     def __init__(self, query: str):
         self.nodes = {}
         self.query = ' '.join(query.split())
-        expr = Parser(query).parse()
+        parser = Parser(query)
+        expr = parser.parse()
+        self.original = parser.original
         self.root = self.insert(expr, tuple(sorted(expr.variables)))
 
     def insert(self, expr, order):
@@ -194,5 +215,22 @@ class Plan:
             negation, lemma = ('', 'ofTrue') if value else ('¬ ', 'ofFalse')
             parts.append(f'theorem result{binder} : {negation}{body} :=\n'
                          f'  {lemma} {root.name}_spec ({term})')
+        # Relate the user's indices and connectives to the normalized predicate.
+        # These rewrites are all kernel-checked, even when Walnut returned TRUE.
+        simp = 'exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq'
+        if len(root.machine.rows) == 1:
+            args = [lean_name(t) for t in root.order]
+            binder = ' (' + ' '.join(args) + ' : Nat)' if args else ''
+            prop = self.original.pretty(dict(zip(root.order, args)), seqs)
+            if not value:
+                prop = f'¬ ({prop})'
+            call = ' '.join(['result'] + args)
+            parts.append(f'theorem query{binder} :\n    {prop} := by\n'
+                         f'  simpa only [{simp}] using {call}')
+        else:
+            env = {t: f'v_ {i}' for i, t in enumerate(root.order)}
+            prop = self.original.pretty(env, seqs)
+            parts.append(f'theorem query_spec : {root.name}.Recognizes (fun v_ =>\n    {prop}) := by\n'
+                         f'  intro w\n  simpa only [{simp}] using {root.name}_spec w')
         parts.append(f'end {namespace}\n')
         return '\n\n'.join(parts)

@@ -9,7 +9,9 @@ an AI agent.
 ## Examples
 
 * [Thue–Morse has no overlaps](Examples/Overlap.lean) is the short first example.
-* [Where H8 repetitions begin](docs/H8.md) gives an exact classification of
+* [From Walnut’s FALSE to a Lean theorem](docs/H8.md) takes a one-line Walnut
+  command from a paper and shows what a Lean user gets back.
+* [Where H8 repetitions begin](docs/H8-locations.md) gives an exact classification of
   periods and positions extending Proposition 6 of Cora and Jeffrey Shallit's
   [paper](https://arxiv.org/abs/2612.10148). This larger example has its own
   build target. An optional bridge checks it against the original Lean supplement.
@@ -109,10 +111,12 @@ lake env lean /tmp/OverlapData.lean
 
 Add `--keep build/trace` to inspect the actual commands and Walnut output.
 Pass `--word NAME=PATH` for a local word automaton. This is a small fragment
-of Walnut syntax over `msd_2`. Use lower-case variables, decimal naturals,
-addition, positive integer coefficients such as `9*l`, comparisons, equality or inequality of two letters of the same
+of Walnut syntax over `msd_2`. Pass a predicate or use `--command FILE` for
+one named `def`. Use lower-case variables, decimal naturals,
+addition, positive integer coefficients such as `9*l`, comparisons, equality or
+inequality of two letters of the same
 word, `~`, `&`, `|`, `=>`, `E` and `A`. A quantifier extends to the end
-of its parenthesized expression. For a nonconstant result the last
-`m…_spec` theorem describes the set of solutions. A constant result also
-yields a theorem called `result`. The generator currently targets complete
+of its parenthesized expression. The public theorem is `query`
+for a constant result and `query_spec` for a machine describing the set of
+solutions. The generator currently targets complete
 DFAOs with natural outputs and a leading-zero loop.

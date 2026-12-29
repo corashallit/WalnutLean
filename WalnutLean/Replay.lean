@@ -1,0 +1,60 @@
+import WalnutLean.Machine
+
+/-!
+# Helpers for generated proofs
+
+Large finite certificates can be checked in independent pieces to bound
+the kernel's working set. Logical equivalences let us expose the original
+quantifiers, implications and disjunctions in the public theorem.
+-/
+
+namespace WalnutLean
+
+private theorem every_intro {n : Nat} {f : Nat → Bool}
+    (h : ∀ i, i < n → f i = true) : every n f = true := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [every, Bool.and_eq_true]
+    exact ⟨h _ (by omega), ih (fun i hi => h i (by omega))⟩
+
+/-- Check the rows in the half-open range [start,start+len). -/
+def Piece (start len : Nat) (f : Nat → Bool) :=
+  every len (fun i => f (i+start))
+
+theorem pieces {n : Nat} {f : Nat → Bool}
+    (h : Piece 0 n f = true) : every n f = true := h
+
+theorem Piece.split {s n : Nat} {f : Nat → Bool} (k : Nat)
+    (a : Piece s k f = true) (b : Piece (s+k) (n-k) f = true) : Piece s n f = true := by
+  apply every_intro
+  intro i hi
+  by_cases h : i < k
+  · exact every_spec a i h
+  · have t := every_spec b (i-k) (by omega)
+    rw [show i-k+(s+k) = i+s by omega] at t
+    exact t
+
+theorem Piece.halve {s n : Nat} {f : Nat → Bool}
+    (a : Piece s (n/2) f = true) (b : Piece (s+n/2) (n-n/2) f = true) :
+    Piece s n f = true :=
+  Piece.split (n/2) a b
+
+namespace Logic
+
+theorem all {P : Nat → Prop} : (∀ x, P x) ↔ ¬ ∃ x, ¬ P x :=
+  ⟨fun h ⟨x, hn⟩ => hn (h x), fun h x => Classical.byContradiction fun hn => h ⟨x, hn⟩⟩
+
+theorem imp {P Q : Prop} : (P → Q) ↔ ¬ (P ∧ ¬ Q) :=
+  ⟨fun h ⟨a, b⟩ => b (h a), fun h a => Classical.byContradiction fun b => h ⟨a, b⟩⟩
+
+theorem disj {P Q : Prop} : (P ∨ Q) ↔ ¬ (¬ P ∧ ¬ Q) := by
+  constructor
+  · exact fun h ⟨x, y⟩ => h.elim x y
+  · intro h
+    by_cases x : P
+    · exact .inl x
+    · exact .inr (Classical.byContradiction fun y => h ⟨x, y⟩)
+
+end Logic
+end WalnutLean
