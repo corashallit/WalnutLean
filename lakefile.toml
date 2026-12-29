@@ -8,7 +8,7 @@ warningAsError = true
 
 [[lean_lib]]
 name = "WalnutLean"
-globs = ["WalnutLean", "WalnutLean.Letter", "WalnutLean.Carry", "WalnutLean.BulkProjection", "WalnutLean.MaskLiteral"]
+globs = ["WalnutLean", "WalnutLean.Letter", "WalnutLean.Carry", "WalnutLean.BulkProjection", "WalnutLean.MaskLiteral", "WalnutLean.NFA", "WalnutLean.UnionCheck"]
 
 [[lean_lib]]
 name = "Examples"

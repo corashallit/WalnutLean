@@ -1,0 +1,3 @@
+{"name": "abelcubeinf", "states": 4651, "edges": 14250, "slots": [2, 2], "reverse": 54, "dfa": 21, "tests": 17, "bytes": 391365, "sha256": "a9a16ace0adaa459c5ff2ccc57a64d378a6a523f1025e93ced0e00b3b0ce8e81"}
+{"name": "noabelcubeinf", "states": 4651, "edges": 14250, "slots": [2, 2], "reverse": 45, "dfa": 19, "tests": 10, "bytes": 380712, "sha256": "ad4fb67503f6c172e8c1c97cebe00671ef3abc374e134c0655b06b8cd1db283e"}
+{"name": "thm5", "states": 1790, "edges": 7347, "slots": [7, 7], "reverse": 496, "dfa": 12, "tests": 7, "bytes": 566554, "sha256": "61554348c086369cf2cd8f20a8b017696dd143a18545fb58cc0640fc9d462bae"}
