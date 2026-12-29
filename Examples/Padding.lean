@@ -38,4 +38,12 @@ theorem larger_correct : (constant 1 true).Recognizes (fun v => ∃ y, v 0 < y) 
 theorem larger (x : Nat) : ∃ y, x < y :=
   ofTrue larger_correct (fun _ => x)
 
+-- From state 1 every suffix accepts. One initial hidden 1 reaches it.
+-- The opposite direction of reading needs only this single fact.
+theorem suffix_correct : (constant 1 true).Recognizes (fun v => ∃ y, v 0 < y) :=
+  lt_correct.projectSuffix (constant 1 true)
+    (pairCover 2 3 ⟨2, 0x24⟩ ⟨0, 0x0⟩ ⟨2, 0xaa5524⟩)
+    (suffixCover 1 1 ⟨0, 0x0⟩ ⟨0, 0x0⟩ ⟨1, 0x2⟩ ⟨1, 0x1⟩ ⟨0, 0x0⟩)
+    [[true]] (by decide +kernel) (by decide +kernel)
+
 end Examples.Padding

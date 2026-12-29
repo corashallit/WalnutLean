@@ -65,14 +65,14 @@ def remap(order, suborder):
 def check(cert: str, kind='compare'):
     # Projection can have many more hidden-state transitions than visible
     # edges. Keep each kernel reduction local with separate auxiliary lemmas.
-    match = re.match(r'(?:pair|triple|lower)Cover (\d+) (\d+) ', cert)
+    match = re.match(r'(?:pair|triple|lower|suffix)Cover (\d+) (\d+) ', cert)
     arity, rows = map(int, match.groups())
-    budget = 600 if kind == 'backward' else 3200
+    budget = 600 if kind in ('backward', 'suffix') else 3200
     depth = ((rows * (1 << arity) - 1) // budget).bit_length()
     if not depth:
         return '(by decide +kernel)'
     heads = {'compare': 'Machine.compare', 'forward': 'Machine.forward Machine.compare',
-             'backward': 'Machine.backward'}
+             'backward': 'Machine.backward', 'suffix': 'Machine.suffix'}
     lines = ['(by', f'unfold {heads[kind]} Cover.check']
     lines += ['refine Bool.and_eq_true_iff.mpr ⟨by decide +kernel, ?_⟩'] * (
         3 if kind == 'forward' else 2)
@@ -93,13 +93,15 @@ class Node:
         env = {t: f'v {i}' for i, t in enumerate(self.order)}
         return self.f.lean(env, seqs)
 
-    def proof(self, sequences, seqs):
+    def proof(self, sequences, seqs, strategy):
         f, b, n, order = self.f, self.machine, len(self.order), self.order
         if f.op == 'ex':
             (ch,) = self.children
-            up, lo, ps = render.project(ch.machine, b)
-            return (f'{ch.name}_spec.project {self.name}\n    ({up})\n'
-                    f'    ({lo})\n    {ps} {check(up, "forward")} {check(lo, "backward")}')
+            up, lo, ps = render.project(ch.machine, b, strategy)
+            rev = lo.startswith('suffixCover')
+            rule, kind = ('projectSuffix', 'suffix') if rev else ('project', 'backward')
+            return (f'{ch.name}_spec.{rule} {self.name}\n    ({up})\n'
+                    f'    ({lo})\n    {ps} {check(up, "forward")} {check(lo, kind)}')
         if f.op == 'not':
             (ch,) = self.children
             g = cover(n, (0, 0), lambda s, c: (ch.machine.step(s[0], c), b.step(s[1], c)))
@@ -136,6 +138,12 @@ class Node:
             cert = render.triple(n, g)
         else:
             x, y = f.args
+            if (f.op == '=' and n == 1 and x.parts == order and
+                    len(y.parts) == 1 and y.parts[0].isdecimal()):
+                k = int(y.parts[0])
+                cert = render.pair(n, render.numeral(b, k))
+                return (f'(Numeral.recognizes {k}).transfer {self.name}\n'
+                        f'    ({cert}) {check(cert)}')
             coeffs = [x.coeff(t) - y.coeff(t) for t in order]
             const = sum(int(t) for t in x.parts if t.isdecimal()) - sum(
                 int(t) for t in y.parts if t.isdecimal())
@@ -147,10 +155,10 @@ class Node:
                     '  intro w\n  rw [h w]\n  simp [Linear.test, Terms.dot] <;> omega')
         return f'{source}.transfer {self.name}\n    ({cert}) {check(cert)}'
 
-    def output(self, sequences, seqs):
+    def output(self, sequences, seqs, strategy):
         desc = f'({", ".join(self.order)}): {self.f.walnut()}'
         spec = self.statement(seqs)
-        proof = self.proof(sequences, seqs)
+        proof = self.proof(sequences, seqs, strategy)
         binder = "v" if self.order else "_"
         return (f'-- {desc}\ndef {self.name} := {render.render_table(self.machine)}\n\n'
                 f'theorem {self.name}_spec : {self.name}.Recognizes (fun {binder} => {spec}) :=\n  {proof}')
@@ -183,17 +191,18 @@ class Plan:
         return {node.name: (self.query if node is self.root else node.f.walnut(), node.order)
                 for node in self.nodes.values()}
 
-    def run(self, home, sequences, keep=None):
+    def run(self, home, sequences, keep=None, *, walnut_strategy=None, timeout=180):
         needed = {node.f.args[0] for node in self.nodes.values() if node.f.op == 'seq'}
         if missing := sorted(needed - sequences.keys()):
             raise ValueError(f'supply each missing sequence via --word: {missing}')
         words = {name: seq.path for name, seq in sequences.items()}
-        machines, secs = walnut.run(home, self.requests(), words, keep=keep)
+        machines, secs = walnut.run(home, self.requests(), words, keep=keep,
+                                    strategy=walnut_strategy, timeout=timeout)
         for node in self.nodes.values():
             node.machine = machines[node.name]
         return secs
 
-    def lean(self, namespace: str, sequences: dict[str, Sequence]):
+    def lean(self, namespace: str, sequences: dict[str, Sequence], *, strategy='prefix'):
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*', namespace):
             raise ValueError('invalid namespace')
         if any(not re.fullmatch(r'[A-Z][A-Za-z0-9]*', name) for name in sequences):
@@ -207,7 +216,7 @@ class Plan:
         for name, s in sequences.items():
             parts.append(s.lean(seqs[name]))
         for node in self.nodes.values():
-            parts.append(node.output(sequences, seqs))
+            parts.append(node.output(sequences, seqs, strategy))
         root = self.root
         if len(root.machine.rows) == 1:
             value = root.machine.final[0]

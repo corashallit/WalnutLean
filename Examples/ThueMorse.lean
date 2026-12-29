@@ -1,22 +1,17 @@
+import Examples.ThueMorseDef
 import WalnutLean.Sequence
 
 /-!
 # Thue–Morse
 
 A reusable interface between the usual recursive definition and a binary
-machine that stores the parity of the number of ones. Both word examples use
+machine that stores the parity of the number of ones. The examples use
 the same proof, independently of the generated module names.
 -/
 
 namespace Examples.ThueMorse
 
 open WalnutLean
-
-def thueMorse : Nat → Bool
-  | 0 => false
-  | n + 1 =>
-    if (n + 1) % 2 = 0 then thueMorse ((n + 1) / 2)
-    else !thueMorse ((n + 1) / 2)
 
 /-- This finite check fixes both the sequence and its output convention. -/
 abbrev IsParity (M : Binary) : Prop :=

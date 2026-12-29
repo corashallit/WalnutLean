@@ -12,6 +12,9 @@ an AI agent.
   command from a paper and shows what a Lean user gets back. Try the
   [single file](standalone/Claim0.lean) or [all three commands](docs/H8-replay.md).
 * [Thue–Morse has no overlaps](Examples/Overlap.lean) is a smaller example.
+* [Must we check a million states?](docs/Scale.md) gives a sharp Fibonacci
+  state bound, a reformulation using at most 24 states per table, and
+  direct Lean proofs for comparison.
 * [Where H8 repetitions begin](docs/H8-locations.md) gives an exact classification of
   periods and positions extending Proposition 6 of Cora and Jeffrey Shallit's
   [paper](https://arxiv.org/abs/2612.10148). This larger example has its own
@@ -117,7 +120,7 @@ lake env lean Tests/WindowsAudit.lean
 ### Regenerate the example (optional)
 
 Tested with Python 3.12 (standard library), JDK 21 and
-[Walnut at d2ab350](https://github.com/Walnut-Theorem-Prover/Walnut/commit/d2ab35037b6b820209bea265c76bb4bf628974f0).
+[Walnut at 88536d2](https://github.com/Walnut-Theorem-Prover/Walnut/commit/88536d23c71cda7062a3e9b3abf36e21d05d9313).
 Run these commands with a sibling checkout of that revision.
 
 ```sh
@@ -131,6 +134,8 @@ lake env lean /tmp/OverlapData.lean
 
 Add `--standalone` to write a proof that needs only `import Std`.
 Add `--keep build/trace` to inspect the actual commands and Walnut output.
+For larger calculations see [three options](docs/Scale.md) for generalizing
+constants, choosing Walnut’s strategy and choosing the certificate direction.
 Pass `--word NAME=PATH` for a local word automaton. This is a small fragment
 of Walnut syntax over `msd_2`. Pass a predicate or use `--command FILE` for
 one named `def`. Use lower-case variables, decimal naturals,

@@ -8,6 +8,8 @@ import sys
 
 from bundle import standalone
 from walnutlean.generate import Plan, Sequence
+from walnutlean.parameter import Generalized
+from walnutlean.walnut import STRATEGIES
 
 
 def read_command(path):
@@ -25,6 +27,9 @@ def main():
     src.add_argument('query', nargs='?', help='predicate over natural numbers')
     src.add_argument('--command', type=Path, help='file containing one Walnut def command')
     p.add_argument('--walnut', type=Path, required=True, help='built Walnut checkout')
+    p.add_argument('--walnut-strategy', choices=STRATEGIES,
+                   help='Walnut determinization strategy, independent of --projection')
+    p.add_argument('--timeout', type=int, default=180, help='Walnut timeout in seconds')
     p.add_argument('--word', action='append', default=[], metavar='NAME[=PATH]',
                    help='use an msd_2 sequence from Walnut or a local text file')
     p.add_argument('--namespace', default='Demo')
@@ -32,6 +37,11 @@ def main():
     p.add_argument('--keep', type=Path, help='save Walnut commands, log and result files')
     p.add_argument('--standalone', action='store_true',
                    help='include the checker so the recipient only needs Lean')
+    p.add_argument('--generalize', action='store_true',
+                   help='replace a common factor of additive literals by a free parameter, '
+                        'then specialize the proof back to the given closed sentence')
+    p.add_argument('--projection', choices=('prefix', 'suffix', 'auto'), default='prefix',
+                   help='certificate search direction for existential quantifiers')
     a = p.parse_args()
     try:
         words = {}
@@ -41,11 +51,16 @@ def main():
                 p.error(f'bad or duplicate sequence name {name!r}')
             src = Path(path) if sep else a.walnut / 'Word Automata Library' / (name+'.txt')
             words[name] = Sequence.load(src)
-        plan = Plan(read_command(a.command) if a.command else a.query)
-        seconds = plan.run(a.walnut, words, keep=a.keep)
-        proof = plan.lean(a.namespace, words)
+        query = read_command(a.command) if a.command else a.query
+        job = Generalized(query) if a.generalize else Plan(query)
+        plan = job.plan if a.generalize else job
+        if a.timeout <= 0:
+            p.error('expected a positive --timeout')
+        seconds = plan.run(a.walnut, words, keep=a.keep, walnut_strategy=a.walnut_strategy,
+                           timeout=a.timeout)
+        proof = job.lean(a.namespace, words, strategy=a.projection)
         if a.standalone:
-            theorem = 'query' if len(plan.root.machine.rows) == 1 else 'query_spec'
+            theorem = 'query' if a.generalize or len(plan.root.machine.rows) == 1 else 'query_spec'
             proof = standalone(proof, f'{a.namespace}.{theorem}')
         print(f'Walnut took {seconds:.2f}s for {len(plan.nodes)} predicates.', file=sys.stderr)
         if a.output:

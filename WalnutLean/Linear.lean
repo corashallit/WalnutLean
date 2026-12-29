@@ -30,7 +30,7 @@ theorem digit_bound (a : Col n) (ts : Terms n) :
   | cons p ts ih =>
     rcases p with ⟨i, c⟩
     have hd : digit a i = 0 ∨ digit a i = 1 := by have := digit_lt a i; omega
-    rcases hd with h|h <;> simp [bound, dot, h] <;> omega
+    rcases hd with h|h <;> simp only [bound, dot, h, Int.natCast_add] <;> omega
 
 theorem dot_snoc (w : Word n) (a : Col n) (ts : Terms n) :
     dot (values (w ++ [a])) ts = 2 * dot (values w) ts + dot (digit a) ts := by

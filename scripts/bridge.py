@@ -18,7 +18,8 @@ FILES = {
     'Auto8': '08f06ed6166162aea0cbfc277759c03c811d3ebdb972d0c46816ed8db477ef1e',
 }
 LOCAL = ['WalnutLean/' + x for x in
-         ('Digits', 'Machine', 'Projection', 'Tables', 'Linear', 'Sequence', 'Pair', 'Replay')]
+         ('Digits', 'Machine', 'Projection', 'Tables', 'Linear', 'Numeral', 'Suffix',
+          'Sequence', 'Pair', 'Replay')]
 LOCAL += ['WalnutLean']
 EXAMPLES = {
     'Claim0': ['Examples/Claim0'],

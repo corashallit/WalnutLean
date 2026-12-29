@@ -156,14 +156,8 @@ class SubsetIndex:
         return hit
 
 
-def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
-    """Prove B is contained in the projection of A by covering reachable subsets.
-
-    State (q, S) records a visible state q together with a lower bound S on
-    states reachable in A. A smaller S at the same q is a stronger invariant
-    for the rest of the run. Only minimal sets are needed.
-    """
-    # On the hidden track the witness may have arbitrarily many extra digits.
+def padding(a: DFA):
+    """Reachable hidden states before the first visible nonzero column."""
     paths, states = {0: ()}, [0]
     for q in states:
         for h in (0, 1):
@@ -171,11 +165,26 @@ def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
             if s not in paths:
                 paths[s] = paths[q] + (h,)
                 states.append(s)
+    return paths
+
+
+class SearchLimit(Exception):
+    """Try another certificate search if this one grows too large."""
+
+
+def backward(a: DFA, b: DFA, limit=None) -> tuple[Graph, list[tuple[int, ...]]]:
+    """Prove B is contained in the projection of A by covering reachable subsets.
+
+    State (q, S) records a visible state q together with a lower bound S on
+    states reachable in A. A smaller S at the same q is a stronger invariant
+    for the rest of the run. Only minimal sets are needed.
+    """
+    paths = padding(a)
 
     def image(subset, col):
         return frozenset(a.step(s, 2 * col + h) for s in subset for h in (0, 1))
 
-    root = frozenset(states)
+    root = frozenset(paths)
     minima = defaultdict(SubsetIndex)
     minima[0].add(root, root)
     todo = [(0, root)]
@@ -193,6 +202,8 @@ def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
             known.remove_supersets(t)
             known.add(t, t)
             todo.append((u, t))
+            if limit is not None and len(todo) > limit:
+                raise SearchLimit
 
     def step(st, c):
         q, subset = st
@@ -209,6 +220,83 @@ def backward(a: DFA, b: DFA) -> tuple[Graph, list[tuple[int, ...]]]:
             break
         graph = smaller
     return graph, [paths[q] for q in sorted(graph.nodes[0][1])]
+
+
+def suffix(a: DFA, b: DFA, limit=None) -> tuple[Graph, list[tuple[int, ...]]]:
+    """Read suffixes backwards, retaining only sufficient sets of facts.
+
+    Indices below `offset` stand for accepting lifts in A. Indices above it
+    (including `offset` itself) stand for rejecting runs in B. We can reuse
+    an existing node whenever its facts are a subset of the new facts.
+    """
+    offset = len(a.rows)
+    paths = padding(a)
+    starts = set(paths) | {offset}
+    pred = [defaultdict(set) for _ in b.alphabet]
+    for q, row in enumerate(a.rows):
+        for i, t in enumerate(row):
+            pred[i >> 1][t].add(q)
+    for q, row in enumerate(b.rows):
+        for i, t in enumerate(row):
+            pred[i][offset+t].add(offset+q)
+
+    def previous(node, c):
+        return frozenset(q for t in node for q in pred[c].get(t, ()))
+
+    initial = frozenset([q for q, yes in enumerate(a.final) if yes] +
+                        [offset+q for q, yes in enumerate(b.final) if not yes])
+    minima = SubsetIndex()
+    minima.add(initial, initial)
+    todo = [initial]
+    for node in todo:
+        if node not in minima:
+            continue
+        if starts.isdisjoint(node):
+            raise ValueError('no accepting lift for a visible suffix')
+        for c in b.alphabet:
+            prev = previous(node, c)
+            if minima.first(prev) is None:
+                minima.remove_supersets(prev)
+                minima.add(prev, prev)
+                todo.append(prev)
+                if limit is not None and len(todo) > limit:
+                    raise SearchLimit
+
+    graph = cover(b.arity, minima.witness(initial),
+                  lambda node, c: minima.witness(previous(node, c)))
+    # Keep just enough information to start a run at each node, then
+    # propagate its requirements along *every* incoming edge. A rejection
+    # has a unique successor, while a lift may use either hidden digit.
+    need = [set() for _ in graph.nodes]
+    incoming = [[] for _ in graph.nodes]
+    work = []
+    for i, node in enumerate(graph.nodes):
+        q = offset if offset in node else next(q for q in paths if q in node)
+        need[i].add(q)
+        work.append((i, q))
+        for c, j in enumerate(graph.edges[i]):
+            incoming[j].append((i, c))
+    for j, q in work:
+        for i, c in incoming[j]:
+            if q >= offset:
+                t = offset + b.step(q-offset, c)
+            else:
+                x, y = a.step(q, 2*c), a.step(q, 2*c+1)
+                if x in need[i] or y in need[i]:
+                    continue
+                t = x if x in graph.nodes[i] else y
+            if t not in need[i]:
+                need[i].add(t)
+                work.append((i, t))
+
+    labels, needed = [], set()
+    for node in need:
+        dead = frozenset(q-offset for q in node if q >= offset)
+        live = frozenset(q for q in node if q < offset)
+        labels.append((dead, live))
+        if 0 not in dead:
+            needed.add(next(paths[q] for q in paths if q in live))
+    return Graph(labels, graph.edges), sorted(needed, key=lambda p: (len(p), p))
 
 
 def cost(g: Graph):

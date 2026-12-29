@@ -3,6 +3,7 @@
 
 import os
 from pathlib import Path
+import random
 import subprocess
 import tempfile
 import unittest
@@ -11,13 +12,22 @@ from bundle import example
 from generate import read_command
 from walnutlean.formula import Parser
 from walnutlean.generate import Plan, Sequence
-from walnutlean.machines import DFA, SubsetIndex, backward
+from walnutlean.machines import DFA, SubsetIndex, backward, cover, padding, suffix
+from walnutlean.parameter import Generalized
 from walnutlean.render import packed
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Syntax(unittest.TestCase):
+    def test_generalize(self):
+        g = Generalized('Ah (2*h+10<h+30-3)')
+        self.assertEqual(g.value, 10)
+        self.assertEqual(g.plan.query, 'Ah (2*h+h0<h+3*h0-3)')
+        for query in ('2*x<20', 'Ax (x<7 | x>9)', '1<1'):
+            with self.assertRaises(ValueError):
+                Generalized(query)
+
     def test_precedence(self):
         self.assertEqual(Parser("Ax Ey x<y & y+1=3 => x<2").parse(),
                          Parser("Ax (Ey ((x<y & y+1=3) => x<2))").parse())
@@ -125,6 +135,33 @@ class Files(unittest.TestCase):
 
 
 class Subsets(unittest.TestCase):
+    def test_suffix_invariants(self):
+        # Make independent exact powerset targets, then check all local
+        # conditions of the *trimmed* reverse-direction certificates.
+        rng = random.Random(47)
+        for n in range(2, 9):
+            for _ in range(10):
+                rows = [[rng.randrange(n) for _ in range(4)] for _ in range(n)]
+                rows[0][0] = 0
+                a = DFA(2, tuple(map(tuple, rows)), tuple(rng.choice([False, True])
+                                                         for _ in rows))
+                states, edges = cover(1, frozenset(padding(a)), lambda s, c:
+                    frozenset(a.step(q, 2*c+h) for q in s for h in (0, 1)))
+                b = DFA(1, tuple(map(tuple, edges)),
+                        tuple(any(a.final[q] for q in s) for s in states))
+                g, init = suffix(a, b)
+                self.assertFalse(any(b.final[q] for q in g.nodes[0][0]))
+                self.assertTrue(all(a.final[q] for q in g.nodes[0][1]))
+                for (dead, live), row in zip(g.nodes, g.edges):
+                    self.assertTrue(0 in dead or any(padding(a).get(q) in init for q in live))
+                    for c, j in enumerate(row):
+                        bad, good = g.nodes[j]
+                        self.assertTrue(all(b.step(q, c) in dead for q in bad))
+                        self.assertTrue(all(any(a.step(q, 2*c+h) in live for h in (0, 1))
+                                            for q in good))
+        with self.assertRaises(ValueError):
+            suffix(DFA.constant(2, False), DFA.constant(1, True))
+
     def test_matches_linear_scan(self):
         sets = [frozenset(i for i in range(5) if n >> i & 1) for n in range(32)]
         index, reference = SubsetIndex(), {}
@@ -180,6 +217,8 @@ class Kernel(unittest.TestCase):
             ('edge', 'table 2 0x2 ⟨2, 0xaa5524⟩', 'table 2 0x2 ⟨2, 0xaa5520⟩', '.compare lt'),
             ('witness', '[[], [true]]', '[[], [false]]', 'lt.backward'),
             ('no padding', '[[], [true]]', '[[]]', 'lt.backward'),
+            ('suffix padding', '[[true]]', '[[false]]', 'lt.suffix'),
+            ('suffix root', '⟨1, 0x1⟩ ⟨0, 0x0⟩', '⟨1, 0x0⟩ ⟨0, 0x0⟩', 'lt.suffix'),
             ('false answer', '(constant 1 true)', '(constant 1 false)', 'lt.forward'),
         ):
             with self.subTest(name=name):
@@ -188,6 +227,29 @@ class Kernel(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(reason, result.stdout)
                 self.assertIn('is false', result.stdout)
+
+    @unittest.skipUnless(os.getenv('WALNUT_HOME'), 'set WALNUT_HOME for stock Walnut tests')
+    def test_strategies(self):
+        home = Path(os.environ['WALNUT_HOME'])
+        words = {'T': Sequence.load(home/'Word Automata Library/T.txt')}
+        plan = Plan(read_command(ROOT/'Examples/shift26.wal'))
+        plan.run(home, words, walnut_strategy='Brz')
+        src = plan.lean('Examples.Shift26', words, strategy='auto')
+        self.assertIn('.projectSuffix', src)
+        self.assertEqual(src, (ROOT/'Examples/Shift26.lean').read_text())
+        self.assertEqual(self.run_proof(src).returncode, 0)
+        # This answer has both accepting and rejecting states.
+        job = Generalized(read_command(ROOT/'Examples/shift28.wal'))
+        job.plan.run(home, words)
+        src = job.lean('Examples.Shift28', words)
+        self.assertEqual(src, (ROOT/'Examples/Shift28.lean').read_text())
+        for d in (5, 8):
+            job = Generalized(f'Ax (T[x]!=T[x+{d}] | T[x]!=T[x+{2*d}])')
+            job.plan.run(home, words)
+            src = job.lean('Test', words, strategy='suffix')
+            self.assertEqual('¬ (∀ x : Nat' in src, d == 5)
+            result = self.run_proof(src)
+            self.assertEqual(result.returncode, 0, result.stdout)
 
 
 if __name__ == "__main__":
