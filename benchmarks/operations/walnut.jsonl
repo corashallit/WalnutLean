@@ -1,0 +1,10 @@
+{"phase": "solve", "exponent": 4, "strategy": "Brz", "wall_s": 2.508, "cpu_s": 2.449, "peak_mib": 57.6, "determinized_max": 7, "minimized_max": 8, "final_states": 1, "walnut_ms": 1107}
+{"phase": "solve", "exponent": 4, "strategy": "SC", "wall_s": 1.805, "cpu_s": 1.745, "peak_mib": 57.6, "determinized_max": 34, "minimized_max": 8, "final_states": 1, "walnut_ms": 872}
+{"phase": "solve", "exponent": 12, "strategy": "Brz", "wall_s": 2.314, "cpu_s": 2.25, "peak_mib": 61.1, "determinized_max": 15, "minimized_max": 16, "final_states": 1, "walnut_ms": 1365}
+{"phase": "solve", "exponent": 12, "strategy": "SC", "wall_s": 2.506, "cpu_s": 2.464, "peak_mib": 69.4, "determinized_max": 1597, "minimized_max": 16, "final_states": 1, "walnut_ms": 1532}
+{"phase": "solve", "exponent": 20, "strategy": "Brz", "wall_s": 2.622, "cpu_s": 2.559, "peak_mib": 68.8, "determinized_max": 23, "minimized_max": 24, "final_states": 1, "walnut_ms": 1586}
+{"phase": "solve", "exponent": 20, "strategy": "SC", "wall_s": 27.598, "cpu_s": 27.227, "peak_mib": 176.5, "determinized_max": 75025, "minimized_max": 24, "final_states": 1, "walnut_ms": 26624}
+{"phase": "solve", "exponent": 23, "strategy": "Brz", "wall_s": 2.712, "cpu_s": 2.636, "peak_mib": 71.8, "determinized_max": 26, "minimized_max": 27, "final_states": 1, "walnut_ms": 1652}
+{"phase": "solve", "exponent": 23, "strategy": "SC", "wall_s": 172.584, "cpu_s": 171.788, "peak_mib": 336.5, "determinized_max": 317811, "minimized_max": 27, "final_states": 1, "walnut_ms": 171720}
+{"phase": "solve", "exponent": 26, "strategy": "Brz", "wall_s": 1.419, "cpu_s": 1.357, "peak_mib": 76.5, "determinized_max": 29, "minimized_max": 30, "final_states": 1, "walnut_ms": 739}
+{"phase": "solve", "exponent": 26, "strategy": "SC", "wall_s": 3559.212, "cpu_s": 3494.48, "peak_mib": 1273.2, "determinized_max": 1346269, "minimized_max": 30, "final_states": 1, "walnut_ms": 3558236}

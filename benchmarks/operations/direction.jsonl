@@ -1,0 +1,29 @@
+{"exponent": 4, "generalize": false, "phase": "trace", "strategy": "Brz", "input": "Ey ((y=16 | y=32) & T[x]!=T[x+y])", "sent": "Ey ((y=16 | y=32) & T[x]!=T[x+y])", "predicates": 12, "states": [7, 7, 8, 8, 8, 8, 3, 2, 5, 4, 9, 1], "wall_s": 1.289, "cpu_s": 1.253, "peak_mib": 61.4}
+{"exponent": 4, "generalize": false, "phase": "render", "variant": "auto", "bytes": 5774, "wall_s": 0.006, "cpu_s": 0.006, "peak_mib": 13.2, "direction": "suffix", "forward": 9, "rows": 7, "live": 14, "paths": 6, "padding_digits": 15}
+{"exponent": 4, "generalize": false, "phase": "render", "variant": "prefix", "bytes": 5762, "wall_s": 0.004, "cpu_s": 0.004, "peak_mib": 13.2, "direction": "prefix", "forward": 9, "rows": 7, "live": 31, "paths": 5, "padding_digits": 14}
+{"exponent": 4, "generalize": false, "variant": "auto", "phase": "lean", "run": 1, "wall_s": 2.081, "cpu_s": 2.077, "peak_mib": 811.6}
+{"exponent": 4, "generalize": false, "variant": "prefix", "phase": "lean", "run": 1, "wall_s": 1.871, "cpu_s": 1.869, "peak_mib": 809.2}
+{"exponent": 12, "generalize": false, "phase": "trace", "strategy": "Brz", "input": "Ey ((y=4096 | y=8192) & T[x]!=T[x+y])", "sent": "Ey ((y=4096 | y=8192) & T[x]!=T[x+y])", "predicates": 12, "states": [15, 15, 16, 16, 16, 16, 3, 2, 5, 4, 17, 1], "wall_s": 1.733, "cpu_s": 1.713, "peak_mib": 65.1}
+{"exponent": 12, "generalize": false, "phase": "render", "variant": "auto", "bytes": 7316, "wall_s": 0.006, "cpu_s": 0.006, "peak_mib": 13.2, "direction": "suffix", "forward": 17, "rows": 15, "live": 30, "paths": 14, "padding_digits": 91}
+{"exponent": 12, "generalize": false, "phase": "render", "variant": "prefix", "bytes": 8045, "wall_s": 0.01, "cpu_s": 0.01, "peak_mib": 13.6, "direction": "prefix", "forward": 17, "rows": 65, "live": 593, "paths": 10, "padding_digits": 69}
+{"exponent": 12, "generalize": false, "variant": "auto", "phase": "lean", "run": 1, "wall_s": 1.809, "cpu_s": 1.804, "peak_mib": 833.5}
+{"exponent": 12, "generalize": false, "variant": "prefix", "phase": "lean", "run": 1, "wall_s": 2.751, "cpu_s": 2.746, "peak_mib": 890.6}
+{"exponent": 20, "generalize": false, "phase": "trace", "strategy": "Brz", "input": "Ey ((y=1048576 | y=2097152) & T[x]!=T[x+y])", "sent": "Ey ((y=1048576 | y=2097152) & T[x]!=T[x+y])", "predicates": 12, "states": [23, 23, 24, 24, 24, 24, 3, 2, 5, 4, 25, 1], "wall_s": 1.676, "cpu_s": 1.646, "peak_mib": 73.4}
+{"exponent": 20, "generalize": false, "phase": "render", "variant": "auto", "bytes": 9608, "wall_s": 0.005, "cpu_s": 0.005, "peak_mib": 13.4, "direction": "suffix", "forward": 25, "rows": 23, "live": 46, "paths": 22, "padding_digits": 231}
+{"exponent": 20, "generalize": false, "phase": "render", "variant": "prefix", "bytes": 25181, "wall_s": 0.445, "cpu_s": 0.445, "peak_mib": 17.2, "direction": "prefix", "forward": 25, "rows": 616, "live": 8519, "paths": 16, "padding_digits": 169}
+{"exponent": 20, "generalize": false, "variant": "auto", "phase": "lean", "run": 1, "wall_s": 2.625, "cpu_s": 2.619, "peak_mib": 870.2}
+{"exponent": 20, "generalize": false, "variant": "prefix", "phase": "lean", "run": 1, "wall_s": 19.234, "cpu_s": 19.231, "peak_mib": 1124.1}
+{"exponent": 23, "generalize": false, "phase": "trace", "strategy": "Brz", "input": "Ey ((y=8388608 | y=16777216) & T[x]!=T[x+y])", "sent": "Ey ((y=8388608 | y=16777216) & T[x]!=T[x+y])", "predicates": 12, "states": [26, 26, 27, 27, 27, 27, 3, 2, 5, 4, 28, 1], "wall_s": 1.851, "cpu_s": 1.811, "peak_mib": 77.7}
+{"exponent": 23, "generalize": false, "phase": "render", "variant": "auto", "bytes": 10494, "wall_s": 0.007, "cpu_s": 0.007, "peak_mib": 13.4, "direction": "suffix", "forward": 28, "rows": 26, "live": 52, "paths": 25, "padding_digits": 300}
+{"exponent": 23, "generalize": false, "phase": "render", "variant": "prefix", "bytes": 51210, "wall_s": 1.668, "cpu_s": 1.667, "peak_mib": 25.1, "direction": "prefix", "forward": 28, "rows": 1432, "live": 22332, "paths": 18, "padding_digits": 217}
+{"exponent": 23, "generalize": false, "variant": "auto", "phase": "lean", "run": 1, "wall_s": 2.681, "cpu_s": 2.672, "peak_mib": 880.5}
+{"exponent": 23, "generalize": false, "variant": "prefix", "phase": "lean", "run": 1, "wall_s": 47.146, "cpu_s": 47.132, "peak_mib": 1287.4}
+{"exponent": 26, "generalize": false, "phase": "trace", "strategy": "Brz", "input": "Ey ((y=67108864 | y=134217728) & T[x]!=T[x+y])", "sent": "Ey ((y=67108864 | y=134217728) & T[x]!=T[x+y])", "predicates": 12, "states": [29, 29, 30, 30, 30, 30, 3, 2, 5, 4, 31, 1], "wall_s": 1.697, "cpu_s": 1.661, "peak_mib": 82.4}
+{"exponent": 26, "generalize": false, "phase": "render", "variant": "auto", "bytes": 11469, "wall_s": 0.021, "cpu_s": 0.02, "peak_mib": 13.7, "direction": "suffix", "forward": 31, "rows": 29, "live": 58, "paths": 28, "padding_digits": 378}
+{"exponent": 26, "generalize": false, "phase": "render", "variant": "prefix", "bytes": 116401, "wall_s": 9.96, "cpu_s": 9.73, "peak_mib": 49.6, "direction": "prefix", "forward": 31, "rows": 3329, "live": 57793, "paths": 20, "padding_digits": 271}
+{"exponent": 26, "generalize": false, "variant": "auto", "phase": "lean", "run": 1, "wall_s": 4.767, "cpu_s": 4.747, "peak_mib": 890.2}
+{"exponent": 26, "generalize": false, "variant": "prefix", "phase": "lean", "run": 1, "wall_s": 208.971, "cpu_s": 194.15, "peak_mib": 1670.5}
+{"exponent": 26, "generalize": false, "variant": "prefix", "phase": "lean", "run": 2, "wall_s": 234.138, "cpu_s": 225.402, "peak_mib": 1657.6}
+{"exponent": 26, "generalize": false, "variant": "auto", "phase": "lean", "run": 2, "wall_s": 6.327, "cpu_s": 6.311, "peak_mib": 884.4}
+{"exponent": 26, "generalize": false, "variant": "auto", "phase": "lean", "run": 3, "wall_s": 6.198, "cpu_s": 5.844, "peak_mib": 896.9}
+{"exponent": 26, "generalize": false, "variant": "prefix", "phase": "lean", "run": 3, "wall_s": 198.985, "cpu_s": 197.719, "peak_mib": 1660.1}

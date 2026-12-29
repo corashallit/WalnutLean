@@ -1,0 +1,4 @@
+{"phase": "solve", "exponent": 12, "strategy": "SC", "wall_s": 2.269, "cpu_s": 2.211, "peak_mib": 65.1, "determinized_max": 1597, "minimized_max": 16, "final_states": 1, "walnut_ms": 1335}
+{"phase": "solve", "exponent": 20, "strategy": "SC", "wall_s": 6.533, "cpu_s": 6.421, "peak_mib": 185.7, "determinized_max": 75025, "minimized_max": 24, "final_states": 1, "walnut_ms": 5625}
+{"phase": "solve", "exponent": 23, "strategy": "SC", "wall_s": 15.436, "cpu_s": 15.284, "peak_mib": 358.4, "determinized_max": 317811, "minimized_max": 27, "final_states": 1, "walnut_ms": 14553}
+{"phase": "solve", "exponent": 26, "strategy": "SC", "wall_s": 39.854, "cpu_s": 37.032, "peak_mib": 1416.2, "determinized_max": 1346269, "minimized_max": 30, "final_states": 1, "walnut_ms": 38878}

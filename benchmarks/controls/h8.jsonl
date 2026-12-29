@@ -1,0 +1,12 @@
+{"phase": "source", "variant": "direct", "bytes": 12163, "nonblank_lines": 293}
+{"phase": "source", "variant": "three", "bytes": 277529, "nonblank_lines": 517}
+{"phase": "source", "variant": "classify", "bytes": 123881, "nonblank_lines": 528}
+{"phase": "lean", "variant": "direct", "run": 1, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 25.309, "cpu_s": 25.077, "peak_mib": 529.7}
+{"phase": "lean", "variant": "three", "run": 1, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 234.035, "cpu_s": 223.772, "peak_mib": 3013.1}
+{"phase": "lean", "variant": "classify", "run": 1, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 80.431, "cpu_s": 80.234, "peak_mib": 2236.6}
+{"phase": "lean", "variant": "three", "run": 2, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 207.943, "cpu_s": 206.705, "peak_mib": 3033.6}
+{"phase": "lean", "variant": "classify", "run": 2, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 142.305, "cpu_s": 124.496, "peak_mib": 2222.8}
+{"phase": "lean", "variant": "direct", "run": 2, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 20.511, "cpu_s": 20.42, "peak_mib": 529.6}
+{"phase": "lean", "variant": "classify", "run": 3, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 104.292, "cpu_s": 95.241, "peak_mib": 2235.9}
+{"phase": "lean", "variant": "direct", "run": 3, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 18.62, "cpu_s": 18.028, "peak_mib": 535.1}
+{"phase": "lean", "variant": "three", "run": 3, "axioms": ["Classical.choice", "Quot.sound", "propext"], "wall_s": 194.779, "cpu_s": 192.535, "peak_mib": 3070.6}

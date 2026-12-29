@@ -1,0 +1,257 @@
+{"phase": "filter", "literals": 532, "syntax": 463, "no_word": 41, "selected": 28}
+{"case": "test157", "line": 261, "phase": "trace", "wall_s": 0.844, "states": [3, 2, 3, 1]}
+{"case": "test157", "line": 261, "phase": "carry", "wall_s": 0.65, "states": [1]}
+{"case": "test157", "phase": "render", "variant": "carry", "wall_s": 0.001, "bytes": 1166, "edges": 4, "projections": []}
+{"case": "test157", "phase": "render", "variant": "auto", "wall_s": 0.001, "bytes": 2151, "edges": 82, "projections": [1]}
+{"case": "test157", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 0.707, "cpu_s": 0.704, "peak_mib": 755.8}
+{"case": "test157", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 0.906, "cpu_s": 0.902, "peak_mib": 769.6}
+{"case": "test157", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 0.927, "cpu_s": 0.921, "peak_mib": 771.4}
+{"case": "test157", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 0.766, "cpu_s": 0.762, "peak_mib": 755.9}
+{"case": "test157", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 0.947, "cpu_s": 0.943, "peak_mib": 756.7}
+{"case": "test157", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 0.951, "cpu_s": 0.948, "peak_mib": 772.0}
+{"case": "test159", "line": 263, "phase": "trace", "wall_s": 1.021, "states": [3, 2, 1, 1]}
+{"case": "test159", "line": 263, "phase": "carry", "wall_s": 0.651, "states": [1]}
+{"case": "test159", "phase": "render", "variant": "carry", "wall_s": 0.0, "bytes": 1196, "edges": 4, "projections": []}
+{"case": "test159", "phase": "render", "variant": "auto", "wall_s": 0.0, "bytes": 2172, "edges": 82, "projections": [1]}
+{"case": "test159", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 0.811, "cpu_s": 0.805, "peak_mib": 756.3}
+{"case": "test159", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 0.924, "cpu_s": 0.918, "peak_mib": 767.3}
+{"case": "test159", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 0.92, "cpu_s": 0.912, "peak_mib": 767.6}
+{"case": "test159", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 0.766, "cpu_s": 0.764, "peak_mib": 755.6}
+{"case": "test159", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 0.737, "cpu_s": 0.732, "peak_mib": 755.6}
+{"case": "test159", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 0.913, "cpu_s": 0.908, "peak_mib": 770.1}
+{"case": "test160", "line": 264, "phase": "trace", "wall_s": 0.651, "states": [2]}
+{"case": "test160", "phase": "render", "variant": "auto", "wall_s": 0.0, "bytes": 809, "edges": 4, "projections": []}
+{"case": "test160", "phase": "same", "variant": "carry", "identical_to": "auto"}
+{"case": "test160", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 0.694, "cpu_s": 0.69, "peak_mib": 753.2}
+{"case": "test160", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 0.74, "cpu_s": 0.733, "peak_mib": 753.2}
+{"case": "test160", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 0.704, "cpu_s": 0.699, "peak_mib": 753.2}
+{"case": "test163", "line": 267, "phase": "trace", "wall_s": 0.835, "states": [3, 2, 4, 2]}
+{"case": "test163", "line": 267, "phase": "carry", "wall_s": 0.674, "states": [2]}
+{"case": "test163", "phase": "render", "variant": "carry", "wall_s": 0.0, "bytes": 1078, "edges": 8, "projections": []}
+{"case": "test163", "phase": "render", "variant": "auto", "wall_s": 0.001, "bytes": 2046, "edges": 100, "projections": [2]}
+{"case": "test163", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 0.692, "cpu_s": 0.687, "peak_mib": 756.1}
+{"case": "test163", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 0.929, "cpu_s": 0.911, "peak_mib": 771.4}
+{"case": "test163", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 0.935, "cpu_s": 0.931, "peak_mib": 771.5}
+{"case": "test163", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 0.839, "cpu_s": 0.813, "peak_mib": 756.1}
+{"case": "test163", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 0.729, "cpu_s": 0.724, "peak_mib": 756.5}
+{"case": "test163", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 1.028, "cpu_s": 1.023, "peak_mib": 772.1}
+{"case": "test164", "line": 268, "phase": "trace", "wall_s": 1.022, "states": [2, 3, 4, 2]}
+{"case": "test164", "phase": "render", "variant": "auto", "wall_s": 0.002, "bytes": 2040, "edges": 100, "projections": [2]}
+{"case": "test164", "phase": "same", "variant": "carry", "identical_to": "auto"}
+{"case": "test164", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 1.281, "cpu_s": 1.243, "peak_mib": 767.4}
+{"case": "test164", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 0.954, "cpu_s": 0.944, "peak_mib": 768.6}
+{"case": "test164", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 1.08, "cpu_s": 1.035, "peak_mib": 768.1}
+{"case": "test165", "line": 269, "phase": "trace", "wall_s": 0.821, "states": [2, 3, 4]}
+{"case": "test165", "phase": "render", "variant": "carry", "wall_s": 0.0, "bytes": 1603, "edges": 72, "projections": []}
+{"case": "test165", "phase": "same", "variant": "auto", "identical_to": "carry"}
+{"case": "test165", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 0.9, "cpu_s": 0.875, "peak_mib": 765.6}
+{"case": "test165", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 0.832, "cpu_s": 0.83, "peak_mib": 766.3}
+{"case": "test165", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 0.837, "cpu_s": 0.833, "peak_mib": 765.8}
+{"case": "test169", "line": 273, "phase": "trace", "wall_s": 1.481, "states": [3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 6, 6]}
+{"case": "test169", "line": 273, "phase": "carry", "wall_s": 1.025, "states": [3, 12, 12, 25, 6, 6]}
+{"case": "test169", "phase": "render", "variant": "carry", "wall_s": 0.008, "bytes": 5303, "edges": 1016, "projections": [-9]}
+{"case": "test169", "phase": "render", "variant": "auto", "wall_s": 0.013, "bytes": 11644, "edges": 3168, "projections": [6, 12, -9]}
+{"case": "test169", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.317, "cpu_s": 2.284, "peak_mib": 827.0}
+{"case": "test169", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 4.307, "cpu_s": 4.215, "peak_mib": 893.0}
+{"case": "test169", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 4.015, "cpu_s": 3.912, "peak_mib": 898.5}
+{"case": "test169", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 2.11, "cpu_s": 2.057, "peak_mib": 827.4}
+{"case": "test169", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 1.721, "cpu_s": 1.714, "peak_mib": 827.6}
+{"case": "test169", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 3.217, "cpu_s": 3.17, "peak_mib": 874.6}
+{"case": "test170", "line": 274, "phase": "trace", "wall_s": 1.73, "states": [3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 2, 2]}
+{"case": "test170", "line": 274, "phase": "carry", "wall_s": 1.17, "states": [3, 12, 12, 25, 2, 2]}
+{"case": "test170", "phase": "render", "variant": "auto", "wall_s": 0.023, "bytes": 11226, "edges": 3016, "projections": [6, 12, -5]}
+{"case": "test170", "phase": "render", "variant": "carry", "wall_s": 0.012, "bytes": 4885, "edges": 864, "projections": [-5]}
+{"case": "test170", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 3.931, "cpu_s": 3.831, "peak_mib": 883.8}
+{"case": "test170", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.028, "cpu_s": 1.988, "peak_mib": 818.7}
+{"case": "test170", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 1.96, "cpu_s": 1.92, "peak_mib": 819.0}
+{"case": "test170", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 3.832, "cpu_s": 3.756, "peak_mib": 873.9}
+{"case": "test170", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 3.992, "cpu_s": 3.931, "peak_mib": 873.8}
+{"case": "test170", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.358, "cpu_s": 2.327, "peak_mib": 818.7}
+{"case": "test171", "line": 275, "phase": "trace", "wall_s": 2.068, "states": [2, 3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 2, 2, 1]}
+{"case": "test171", "line": 275, "phase": "carry", "wall_s": 1.798, "states": [2, 3, 12, 12, 25, 2, 2, 1]}
+{"case": "test171", "phase": "render", "variant": "carry", "wall_s": 0.019, "bytes": 5914, "edges": 880, "projections": [-5]}
+{"case": "test171", "phase": "render", "variant": "auto", "wall_s": 0.023, "bytes": 12488, "edges": 3032, "projections": [6, 12, -5]}
+{"case": "test171", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.535, "cpu_s": 2.45, "peak_mib": 828.2}
+{"case": "test171", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 4.692, "cpu_s": 4.644, "peak_mib": 886.1}
+{"case": "test171", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 4.8, "cpu_s": 4.731, "peak_mib": 895.4}
+{"case": "test171", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 2.511, "cpu_s": 2.505, "peak_mib": 828.8}
+{"case": "test171", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.542, "cpu_s": 2.483, "peak_mib": 827.1}
+{"case": "test171", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 4.633, "cpu_s": 4.57, "peak_mib": 885.5}
+{"case": "test172", "line": 276, "phase": "trace", "wall_s": 2.607, "states": [2, 3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 6, 6, 6, 6]}
+{"case": "test172", "line": 276, "phase": "carry", "wall_s": 1.643, "states": [2, 3, 12, 12, 25, 6, 6, 6, 6]}
+{"case": "test172", "phase": "render", "variant": "auto", "wall_s": 0.026, "bytes": 13399, "edges": 3276, "projections": [6, 12, -9, 6]}
+{"case": "test172", "phase": "render", "variant": "carry", "wall_s": 0.011, "bytes": 6771, "edges": 1124, "projections": [-9, 6]}
+{"case": "test172", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 5.468, "cpu_s": 5.388, "peak_mib": 907.5}
+{"case": "test172", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.855, "cpu_s": 2.835, "peak_mib": 838.7}
+{"case": "test172", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 3.079, "cpu_s": 2.982, "peak_mib": 838.5}
+{"case": "test172", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 5.015, "cpu_s": 4.932, "peak_mib": 897.6}
+{"case": "test172", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 5.264, "cpu_s": 5.096, "peak_mib": 890.8}
+{"case": "test172", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.817, "cpu_s": 2.806, "peak_mib": 841.6}
+{"case": "test210", "line": 317, "phase": "trace", "wall_s": 2.174, "states": [3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 6, 6, 4]}
+{"case": "test210", "line": 317, "phase": "carry", "wall_s": 1.808, "states": [3, 12, 12, 25, 6, 6, 4]}
+{"case": "test210", "phase": "render", "variant": "carry", "wall_s": 0.009, "bytes": 5854, "edges": 1060, "projections": [-9, 4]}
+{"case": "test210", "phase": "render", "variant": "auto", "wall_s": 0.017, "bytes": 12336, "edges": 3212, "projections": [6, 12, -9, 4]}
+{"case": "test210", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 3.599, "cpu_s": 3.468, "peak_mib": 831.6}
+{"case": "test210", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 6.282, "cpu_s": 5.048, "peak_mib": 899.6}
+{"case": "test210", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 6.788, "cpu_s": 5.436, "peak_mib": 890.8}
+{"case": "test210", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 3.782, "cpu_s": 2.982, "peak_mib": 831.2}
+{"case": "test210", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 3.891, "cpu_s": 3.179, "peak_mib": 830.5}
+{"case": "test210", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 6.913, "cpu_s": 5.634, "peak_mib": 884.7}
+{"case": "test212", "line": 319, "phase": "trace", "wall_s": 1.688, "states": [3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 2, 2, 2]}
+{"case": "test212", "line": 319, "phase": "carry", "wall_s": 1.64, "states": [3, 12, 12, 25, 2, 2, 2]}
+{"case": "test212", "phase": "render", "variant": "carry", "wall_s": 0.016, "bytes": 5358, "edges": 876, "projections": [-5, 2]}
+{"case": "test212", "phase": "render", "variant": "auto", "wall_s": 0.025, "bytes": 11840, "edges": 3028, "projections": [6, 12, -5, 2]}
+{"case": "test212", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.504, "cpu_s": 2.494, "peak_mib": 821.0}
+{"case": "test212", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 4.53, "cpu_s": 4.519, "peak_mib": 877.7}
+{"case": "test212", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 4.877, "cpu_s": 4.506, "peak_mib": 886.8}
+{"case": "test212", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 2.351, "cpu_s": 2.341, "peak_mib": 824.4}
+{"case": "test212", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.457, "cpu_s": 2.403, "peak_mib": 820.6}
+{"case": "test212", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 4.795, "cpu_s": 4.67, "peak_mib": 877.6}
+{"case": "test214", "line": 321, "phase": "trace", "wall_s": 1.592, "states": [2, 3, 3, 2, 5, 4, 4, 9, 2, 2, 1, 1, 1]}
+{"case": "test214", "line": 321, "phase": "carry", "wall_s": 1.376, "states": [2, 3, 4, 4, 9, 2, 2, 1, 1, 1]}
+{"case": "test214", "phase": "render", "variant": "carry", "wall_s": 0.004, "bytes": 5358, "edges": 329, "projections": [-3, 1, 1]}
+{"case": "test214", "phase": "render", "variant": "auto", "wall_s": 0.006, "bytes": 7139, "edges": 545, "projections": [4, -3, 1, 1]}
+{"case": "test214", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 1.827, "cpu_s": 1.821, "peak_mib": 797.3}
+{"case": "test214", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 2.163, "cpu_s": 2.159, "peak_mib": 814.2}
+{"case": "test214", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 2.407, "cpu_s": 2.356, "peak_mib": 812.4}
+{"case": "test214", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 1.879, "cpu_s": 1.863, "peak_mib": 794.2}
+{"case": "test214", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 1.761, "cpu_s": 1.687, "peak_mib": 795.5}
+{"case": "test214", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 2.074, "cpu_s": 2.046, "peak_mib": 815.6}
+{"case": "test218", "line": 325, "phase": "trace", "wall_s": 1.557, "states": [3, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 17, 1]}
+{"case": "test218", "line": 325, "phase": "carry", "wall_s": 1.38, "states": [3, 3, 8, 8, 17, 15, 15, 17, 1]}
+{"case": "test218", "phase": "render", "variant": "carry", "wall_s": 0.02, "bytes": 9641, "edges": 2548, "projections": [50, -1]}
+{"case": "test218", "phase": "render", "variant": "auto", "wall_s": 0.024, "bytes": 14596, "edges": 3540, "projections": [4, 8, 50, -1]}
+{"case": "test218", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.972, "cpu_s": 2.958, "peak_mib": 885.3}
+{"case": "test218", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 3.914, "cpu_s": 3.883, "peak_mib": 936.1}
+{"case": "test218", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 3.824, "cpu_s": 3.809, "peak_mib": 933.0}
+{"case": "test218", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 4.587, "cpu_s": 4.507, "peak_mib": 889.4}
+{"case": "test218", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 4.509, "cpu_s": 4.417, "peak_mib": 884.2}
+{"case": "test218", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 5.316, "cpu_s": 5.212, "peak_mib": 927.2}
+{"case": "test219", "line": 326, "phase": "trace", "wall_s": 2.831, "states": [3, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 17, 1, 1, 1, 1]}
+{"case": "test219", "line": 326, "phase": "carry", "wall_s": 2.103, "states": [3, 3, 8, 8, 17, 15, 15, 17, 1, 1, 1, 1]}
+{"case": "test219", "phase": "render", "variant": "auto", "wall_s": 0.031, "bytes": 16301, "edges": 3552, "projections": [4, 8, 50, -1, 1]}
+{"case": "test219", "phase": "render", "variant": "carry", "wall_s": 0.023, "bytes": 10933, "edges": 2560, "projections": [50, -1, 1]}
+{"case": "test219", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 5.481, "cpu_s": 5.468, "peak_mib": 943.1}
+{"case": "test219", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 4.374, "cpu_s": 4.363, "peak_mib": 896.7}
+{"case": "test219", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 4.282, "cpu_s": 4.264, "peak_mib": 893.2}
+{"case": "test219", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 5.828, "cpu_s": 5.813, "peak_mib": 940.0}
+{"case": "test219", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 8.348, "cpu_s": 6.41, "peak_mib": 932.8}
+{"case": "test219", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 4.853, "cpu_s": 4.428, "peak_mib": 895.8}
+{"case": "test220", "line": 327, "phase": "trace", "wall_s": 2.273, "states": [3, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 17, 1, 1, 1, 1, 1]}
+{"case": "test220", "line": 327, "phase": "carry", "wall_s": 2.198, "states": [3, 3, 8, 8, 17, 15, 15, 17, 1, 1, 1, 1, 1]}
+{"case": "test220", "phase": "render", "variant": "carry", "wall_s": 0.028, "bytes": 11448, "edges": 2562, "projections": [50, -1, 1, 1]}
+{"case": "test220", "phase": "render", "variant": "auto", "wall_s": 0.032, "bytes": 16952, "edges": 3554, "projections": [4, 8, 50, -1, 1, 1]}
+{"case": "test220", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 4.36, "cpu_s": 4.32, "peak_mib": 892.1}
+{"case": "test220", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 5.175, "cpu_s": 5.14, "peak_mib": 939.2}
+{"case": "test220", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 4.855, "cpu_s": 4.828, "peak_mib": 940.8}
+{"case": "test220", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 3.754, "cpu_s": 3.742, "peak_mib": 895.0}
+{"case": "test220", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 3.687, "cpu_s": 3.677, "peak_mib": 893.6}
+{"case": "test220", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 4.742, "cpu_s": 4.72, "peak_mib": 941.3}
+{"case": "test221", "line": 328, "phase": "trace", "wall_s": 1.476, "states": [3, 4, 6, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 37, 24]}
+{"case": "test221", "line": 328, "phase": "carry", "wall_s": 1.448, "states": [3, 4, 6, 3, 8, 8, 17, 15, 15, 37, 24]}
+{"case": "test221", "phase": "render", "variant": "auto", "wall_s": 0.055, "bytes": 22317, "edges": 6576, "projections": [4, 8, 50, 34]}
+{"case": "test221", "phase": "render", "variant": "carry", "wall_s": 0.035, "bytes": 17446, "edges": 5584, "projections": [50, 34]}
+{"case": "test221", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 6.72, "cpu_s": 6.706, "peak_mib": 996.6}
+{"case": "test221", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 7.136, "cpu_s": 7.032, "peak_mib": 950.7}
+{"case": "test221", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 6.771, "cpu_s": 6.688, "peak_mib": 955.3}
+{"case": "test221", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 7.46, "cpu_s": 7.387, "peak_mib": 989.3}
+{"case": "test221", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 7.217, "cpu_s": 7.169, "peak_mib": 1005.9}
+{"case": "test221", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 7.189, "cpu_s": 7.14, "peak_mib": 954.2}
+{"case": "test222", "line": 329, "phase": "trace", "wall_s": 3.058, "states": [3, 4, 6, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 37, 24, 24, 10, 10]}
+{"case": "test222", "line": 329, "phase": "carry", "wall_s": 2.105, "states": [3, 4, 6, 3, 8, 8, 17, 15, 15, 37, 24, 24, 10, 10]}
+{"case": "test222", "phase": "render", "variant": "carry", "wall_s": 0.071, "bytes": 20235, "edges": 6180, "projections": [50, 34, 11]}
+{"case": "test222", "phase": "render", "variant": "auto", "wall_s": 0.07, "bytes": 25514, "edges": 7172, "projections": [4, 8, 50, 34, 11]}
+{"case": "test222", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 6.535, "cpu_s": 6.502, "peak_mib": 963.9}
+{"case": "test222", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 7.975, "cpu_s": 7.951, "peak_mib": 1001.3}
+{"case": "test222", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 8.085, "cpu_s": 8.077, "peak_mib": 1010.2}
+{"case": "test222", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 6.484, "cpu_s": 6.481, "peak_mib": 956.8}
+{"case": "test222", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 6.537, "cpu_s": 6.534, "peak_mib": 960.5}
+{"case": "test222", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 7.431, "cpu_s": 7.428, "peak_mib": 1008.5}
+{"case": "test223", "line": 330, "phase": "trace", "wall_s": 2.259, "states": [3, 4, 6, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 37, 24, 24, 10, 10, 1]}
+{"case": "test223", "line": 330, "phase": "carry", "wall_s": 1.949, "states": [3, 4, 6, 3, 8, 8, 17, 15, 15, 37, 24, 24, 10, 10, 1]}
+{"case": "test223", "phase": "render", "variant": "auto", "wall_s": 0.058, "bytes": 26665, "edges": 7214, "projections": [4, 8, 50, 34, 11, -1]}
+{"case": "test223", "phase": "render", "variant": "carry", "wall_s": 0.056, "bytes": 21162, "edges": 6222, "projections": [50, 34, 11, -1]}
+{"case": "test223", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 7.421, "cpu_s": 7.42, "peak_mib": 1006.2}
+{"case": "test223", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 7.146, "cpu_s": 7.133, "peak_mib": 964.8}
+{"case": "test223", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 6.874, "cpu_s": 6.852, "peak_mib": 982.4}
+{"case": "test223", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 8.531, "cpu_s": 8.414, "peak_mib": 1009.0}
+{"case": "test223", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 7.78, "cpu_s": 7.753, "peak_mib": 1013.3}
+{"case": "test223", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 6.914, "cpu_s": 6.891, "peak_mib": 968.1}
+{"case": "test224", "line": 331, "phase": "trace", "wall_s": 3.283, "states": [3, 4, 6, 3, 3, 3, 2, 5, 4, 9, 8, 8, 17, 15, 15, 37, 24, 24, 10, 10, 1, 1, 1, 1]}
+{"case": "test224", "line": 331, "phase": "carry", "wall_s": 2.383, "states": [3, 4, 6, 3, 8, 8, 17, 15, 15, 37, 24, 24, 10, 10, 1, 1, 1, 1]}
+{"case": "test224", "phase": "render", "variant": "carry", "wall_s": 0.07, "bytes": 22735, "edges": 6228, "projections": [50, 34, 11, -1, 1]}
+{"case": "test224", "phase": "render", "variant": "auto", "wall_s": 0.062, "bytes": 28646, "edges": 7220, "projections": [4, 8, 50, 34, 11, -1, 1]}
+{"case": "test224", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 6.656, "cpu_s": 6.638, "peak_mib": 994.2}
+{"case": "test224", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 8.223, "cpu_s": 8.186, "peak_mib": 1021.7}
+{"case": "test224", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 7.723, "cpu_s": 7.709, "peak_mib": 1018.7}
+{"case": "test224", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 6.43, "cpu_s": 6.419, "peak_mib": 972.9}
+{"case": "test224", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 7.357, "cpu_s": 7.345, "peak_mib": 968.3}
+{"case": "test224", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 8.011, "cpu_s": 7.938, "peak_mib": 1020.6}
+{"case": "test228", "line": 335, "phase": "trace", "wall_s": 1.819, "states": [3, 3, 4, 2, 7, 6, 9, 12, 12, 25, 5, 5, 3]}
+{"case": "test228", "line": 335, "phase": "carry", "wall_s": 1.342, "states": [3, 12, 12, 25, 5, 5, 3]}
+{"case": "test228", "phase": "render", "variant": "carry", "wall_s": 0.007, "bytes": 5814, "edges": 1070, "projections": [-8, 3]}
+{"case": "test228", "phase": "render", "variant": "auto", "wall_s": 0.014, "bytes": 12308, "edges": 3222, "projections": [6, 12, -8, 3]}
+{"case": "test228", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.094, "cpu_s": 2.092, "peak_mib": 829.1}
+{"case": "test228", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 4.916, "cpu_s": 4.427, "peak_mib": 883.5}
+{"case": "test228", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 4.498, "cpu_s": 4.487, "peak_mib": 884.5}
+{"case": "test228", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 2.622, "cpu_s": 2.585, "peak_mib": 826.4}
+{"case": "test228", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.449, "cpu_s": 2.44, "peak_mib": 825.8}
+{"case": "test228", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 4.46, "cpu_s": 4.45, "peak_mib": 883.2}
+{"case": "test259", "line": 368, "phase": "trace", "wall_s": 5.016, "states": [3, 3, 3, 8, 17, 16, 33, 32, 32, 65, 68, 68]}
+{"case": "test259", "line": 368, "phase": "carry", "wall_s": 4.414, "states": [3, 32, 32, 65, 68, 68]}
+{"case": "test259", "phase": "render", "variant": "auto", "wall_s": 0.503, "bytes": 55412, "edges": 17020, "projections": [16, 32, 534]}
+{"case": "test259", "phase": "render", "variant": "carry", "wall_s": 0.448, "bytes": 44864, "edges": 13484, "projections": [534]}
+{"case": "test259", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 26.812, "cpu_s": 25.723, "peak_mib": 1064.1}
+{"case": "test259", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 24.449, "cpu_s": 23.728, "peak_mib": 970.0}
+{"case": "test259", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 28.597, "cpu_s": 26.621, "peak_mib": 971.2}
+{"case": "test259", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 30.573, "cpu_s": 28.456, "peak_mib": 1068.1}
+{"case": "test259", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 39.694, "cpu_s": 31.347, "peak_mib": 1065.5}
+{"case": "test259", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 33.467, "cpu_s": 27.153, "peak_mib": 970.0}
+{"case": "test293", "line": 404, "phase": "trace", "wall_s": 2.366, "states": [3, 3, 3, 16, 25, 16, 25, 16, 16, 33, 44, 44]}
+{"case": "test293", "line": 404, "phase": "carry", "wall_s": 1.881, "states": [3, 16, 16, 33, 44, 44]}
+{"case": "test293", "phase": "render", "variant": "auto", "wall_s": 0.125, "bytes": 30305, "edges": 9820, "projections": [16, 16, 206]}
+{"case": "test293", "phase": "render", "variant": "carry", "wall_s": 0.102, "bytes": 21079, "edges": 6796, "projections": [206]}
+{"case": "test293", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 14.716, "cpu_s": 14.046, "peak_mib": 1006.9}
+{"case": "test293", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 11.834, "cpu_s": 11.641, "peak_mib": 922.1}
+{"case": "test293", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 12.257, "cpu_s": 11.989, "peak_mib": 919.0}
+{"case": "test293", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 16.817, "cpu_s": 15.01, "peak_mib": 998.1}
+{"case": "test293", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 14.092, "cpu_s": 13.88, "peak_mib": 1004.4}
+{"case": "test293", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 11.017, "cpu_s": 10.971, "peak_mib": 918.5}
+{"case": "test320", "line": 433, "phase": "trace", "wall_s": 1.61, "states": [3, 3, 3, 4, 7, 4, 7, 4, 4, 9, 8, 8]}
+{"case": "test320", "line": 433, "phase": "carry", "wall_s": 1.286, "states": [3, 4, 4, 9, 8, 8]}
+{"case": "test320", "phase": "render", "variant": "carry", "wall_s": 0.009, "bytes": 4650, "edges": 1004, "projections": [17]}
+{"case": "test320", "phase": "render", "variant": "auto", "wall_s": 0.013, "bytes": 9047, "edges": 1924, "projections": [4, 4, 17]}
+{"case": "test320", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.92, "cpu_s": 2.376, "peak_mib": 803.6}
+{"case": "test320", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 4.63, "cpu_s": 3.72, "peak_mib": 847.1}
+{"case": "test320", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 3.612, "cpu_s": 3.385, "peak_mib": 855.8}
+{"case": "test320", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 2.342, "cpu_s": 2.337, "peak_mib": 802.2}
+{"case": "test320", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.366, "cpu_s": 2.356, "peak_mib": 806.7}
+{"case": "test320", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 3.643, "cpu_s": 3.625, "peak_mib": 853.2}
+{"case": "test394", "line": 514, "phase": "trace", "wall_s": 3.603, "states": [2, 3, 3, 28, 35, 43, 43, 87, 2, 2, 1, 1, 1, 1]}
+{"case": "test394", "line": 514, "phase": "carry", "wall_s": 2.538, "states": [2, 3, 43, 43, 87, 2, 2, 1, 1, 1, 1]}
+{"case": "test394", "phase": "render", "variant": "auto", "wall_s": 0.024, "bytes": 19207, "edges": 4290, "projections": [43, -5, 1, 1]}
+{"case": "test394", "phase": "render", "variant": "carry", "wall_s": 0.012, "bytes": 12830, "edges": 2406, "projections": [-5, 1, 1]}
+{"case": "test394", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 6.792, "cpu_s": 6.652, "peak_mib": 940.9}
+{"case": "test394", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 4.141, "cpu_s": 4.132, "peak_mib": 889.5}
+{"case": "test394", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 4.624, "cpu_s": 4.307, "peak_mib": 888.8}
+{"case": "test394", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 7.863, "cpu_s": 6.283, "peak_mib": 945.5}
+{"case": "test394", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 7.979, "cpu_s": 6.285, "peak_mib": 943.2}
+{"case": "test394", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 5.106, "cpu_s": 4.334, "peak_mib": 893.5}
+{"case": "test497", "line": 635, "phase": "trace", "wall_s": 1.16, "states": [12]}
+{"case": "test497", "phase": "render", "variant": "carry", "wall_s": 0.0, "bytes": 1210, "edges": 144, "projections": []}
+{"case": "test497", "phase": "same", "variant": "auto", "identical_to": "carry"}
+{"case": "test497", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 1.201, "cpu_s": 1.195, "peak_mib": 760.6}
+{"case": "test497", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 1.119, "cpu_s": 1.113, "peak_mib": 760.8}
+{"case": "test497", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 1.237, "cpu_s": 1.229, "peak_mib": 760.7}
+{"case": "test673", "line": 905, "phase": "trace", "wall_s": 1.534, "states": [34, 2, 34, 1]}
+{"case": "test673", "phase": "render", "variant": "carry", "wall_s": 0.002, "bytes": 6657, "edges": 211, "projections": [1]}
+{"case": "test673", "phase": "same", "variant": "auto", "identical_to": "carry"}
+{"case": "test673", "phase": "lean", "variant": "carry", "run": 1, "wall_s": 2.054, "cpu_s": 2.042, "peak_mib": 797.2}
+{"case": "test673", "phase": "lean", "variant": "carry", "run": 2, "wall_s": 2.072, "cpu_s": 2.061, "peak_mib": 798.0}
+{"case": "test673", "phase": "lean", "variant": "carry", "run": 3, "wall_s": 2.031, "cpu_s": 2.023, "peak_mib": 797.7}
+{"case": "test674", "line": 906, "phase": "trace", "wall_s": 1.892, "states": [34, 2, 34, 1]}
+{"case": "test674", "phase": "render", "variant": "auto", "wall_s": 0.001, "bytes": 6657, "edges": 211, "projections": [1]}
+{"case": "test674", "phase": "same", "variant": "carry", "identical_to": "auto"}
+{"case": "test674", "phase": "lean", "variant": "auto", "run": 1, "wall_s": 2.09, "cpu_s": 2.086, "peak_mib": 799.6}
+{"case": "test674", "phase": "lean", "variant": "auto", "run": 2, "wall_s": 2.0, "cpu_s": 1.995, "peak_mib": 800.3}
+{"case": "test674", "phase": "lean", "variant": "auto", "run": 3, "wall_s": 1.968, "cpu_s": 1.959, "peak_mib": 799.6}

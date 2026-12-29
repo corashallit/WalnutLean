@@ -1,0 +1,10 @@
+{"hand": {"nonblank_lines": 95, "bytes": 4268}, "Examples.ThueMorse": {"nonblank_lines": 23, "bytes": 992}, "Examples.Overlap": {"nonblank_lines": 5, "bytes": 263}, "Examples.Recurrence": {"nonblank_lines": 11, "bytes": 627}, "queries": {"nonblank_lines": 2, "bytes": 84}, "generated": {"bytes": 29110, "nonblank_lines": 165}}
+{"name": "full_hand.lean", "exit": 0, "wall_s": 15.228, "cpu_s": 11.631, "peak_mib": 1785.4}
+{"name": "full_package.lean", "exit": 0, "wall_s": 18.548, "cpu_s": 18.479, "peak_mib": 2222.1}
+{"name": "full_single.lean", "exit": 0, "wall_s": 32.105, "cpu_s": 32.017, "peak_mib": 2223.5}
+{"name": "full_package.lean", "exit": 0, "wall_s": 17.16, "cpu_s": 16.918, "peak_mib": 2222.2}
+{"name": "full_single.lean", "exit": 0, "wall_s": 30.89, "cpu_s": 30.613, "peak_mib": 2207.4}
+{"name": "full_hand.lean", "exit": 0, "wall_s": 9.696, "cpu_s": 9.66, "peak_mib": 1792.4}
+{"name": "full_single.lean", "exit": 0, "wall_s": 26.595, "cpu_s": 26.243, "peak_mib": 2213.5}
+{"name": "full_hand.lean", "exit": 0, "wall_s": 7.161, "cpu_s": 7.086, "peak_mib": 1791.8}
+{"name": "full_package.lean", "exit": 0, "wall_s": 15.694, "cpu_s": 15.378, "peak_mib": 2219.3}
