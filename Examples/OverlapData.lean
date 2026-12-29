@@ -122,4 +122,8 @@ theorem m11_spec : m11.Recognizes (fun v => ((1 ≤ v 1) ∧ (¬ (∃ x_x : Nat,
 theorem result (u_i u_p : Nat) : ¬ ((1 ≤ u_p) ∧ (¬ (∃ x_x : Nat, (((∃ x_aux0 : Nat, ((x_aux0 = x_x + u_p) ∧ (wordT.get (x_x) ≠ wordT.get (x_aux0)))) ∧ (u_i ≤ x_x)) ∧ (x_x ≤ u_i + u_p))))) :=
   ofFalse m11_spec (@Fin.cases 1 (fun _ => Nat) u_i (@Fin.cases 0 (fun _ => Nat) u_p (Fin.elim0)))
 
+theorem query (i p : Nat) :
+    ¬ (p ≥ 1 ∧ ¬ (∃ x : Nat, (wordT.get (x) ≠ wordT.get (x + p) ∧ i ≤ x) ∧ x ≤ i + p)) := by
+  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result i p
+
 end Examples.OverlapData

@@ -17,12 +17,12 @@ open ThueMorse RecurrenceData
 
 theorem linear_bound (x len k : Nat) :
     ∃ j, j ≤ 9*len ∧ ∀ i : Fin len, thueMorse (k+j+i.val) = thueMorse (x+i.val) := by
-  obtain ⟨s, ⟨hs, hb⟩, hmatch⟩ := RecurrenceData.result k len x
+  obtain ⟨s, ⟨hs, hb⟩, hmatch⟩ := RecurrenceData.query k len x
   refine ⟨s-k, by omega, ?_⟩
   intro i
   rw [show k + (s-k) = s by omega, ← same_letter (M := wordT) (by decide +kernel)]
   exact Eq.symm (Classical.byContradiction fun ne =>
-    hmatch ⟨i.val, ⟨_, rfl, _, rfl, ne⟩, i.isLt⟩)
+    hmatch ⟨i.val, ne, i.isLt⟩)
 
 theorem tm_occurrence (k₀ len : Nat) :
     ∃ B : Nat, ∀ k : Nat, ∃ j : Nat, j < B ∧

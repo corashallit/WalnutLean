@@ -12,10 +12,10 @@ Zero is represented by the empty word. The machine for the inner predicate
 namespace Examples.Successor
 
 theorem successor (x : Nat) : ∃ y : Nat, y = x+1 :=
-  Classical.byContradiction fun h => SuccData.result ⟨x, h⟩
+  SuccData.query x
 
 theorem false_converse : ¬ ∀ y : Nat, ∃ x : Nat, y = x+1 :=
-  fun h => FalseConvData.result (fun ⟨y, hy⟩ => hy (h y))
+  FalseConvData.query
 
 theorem zero_witness : ¬ ∃ x : Nat, 0 = x+1 :=
   (FalseConvData.m2_spec []).mp rfl

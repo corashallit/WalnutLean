@@ -54,4 +54,8 @@ theorem m4_spec : m4.Recognizes (fun _ => (¬ (∃ x_y : Nat, (¬ (∃ x_x : Nat
 theorem result : ¬ (¬ (∃ x_y : Nat, (¬ (∃ x_x : Nat, (x_y = x_x + 1))))) :=
   ofFalse m4_spec (Fin.elim0)
 
+theorem query :
+    ¬ (∀ y : Nat, ∃ x : Nat, y = x + 1) := by
+  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result
+
 end Examples.FalseConvData

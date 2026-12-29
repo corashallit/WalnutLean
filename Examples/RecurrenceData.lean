@@ -158,4 +158,8 @@ theorem m15_spec : m15.Recognizes (fun v => (∃ x_s : Nat, (((v 0 ≤ x_s) ∧ 
 theorem result (u_k u_l u_x : Nat) : (∃ x_s : Nat, (((u_k ≤ x_s) ∧ (x_s ≤ u_k + 9 * u_l)) ∧ (¬ (∃ x_i : Nat, ((∃ x_aux0 : Nat, ((x_aux0 = u_x + x_i) ∧ (∃ x_aux1 : Nat, ((x_aux1 = x_s + x_i) ∧ (wordT.get (x_aux0) ≠ wordT.get (x_aux1)))))) ∧ (x_i < u_l)))))) :=
   ofTrue m15_spec (@Fin.cases 2 (fun _ => Nat) u_k (@Fin.cases 1 (fun _ => Nat) u_l (@Fin.cases 0 (fun _ => Nat) u_x (Fin.elim0))))
 
+theorem query (k l x : Nat) :
+    ∃ s : Nat, (k ≤ s ∧ s ≤ k + 9 * l) ∧ ¬ (∃ i : Nat, wordT.get (x + i) ≠ wordT.get (s + i) ∧ i < l) := by
+  simpa only [exists_eq_left, Logic.all, Logic.imp, Logic.disj, Classical.not_not, ne_eq] using result k l x
+
 end Examples.RecurrenceData

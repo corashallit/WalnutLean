@@ -23,12 +23,12 @@ open ThueMorse OverlapData
 theorem tm_overlap (p : Nat) (hp : 0 < p) (m : Nat) :
     ¬ ∀ i : Nat, i ≤ p → thueMorse (m + i) = thueMorse (m + p + i) := by
   intro h
-  apply OverlapData.result m p
+  apply OverlapData.query m p
   refine ⟨hp, ?_⟩
-  rintro ⟨x, ⟨⟨y, hy, hne⟩, hmx⟩, hxp⟩
+  rintro ⟨x, ⟨hne, hmx⟩, hxp⟩
   apply hne
   have he := h (x - m) (by omega)
-  rw [show m + (x - m) = x by omega, show m + p + (x - m) = y by omega] at he
+  rw [show m + (x - m) = x by omega, show m + p + (x - m) = x+p by omega] at he
   exact (same_letter (M := wordT) (by decide +kernel) _ _).mpr he
 
 end Examples.Overlap
