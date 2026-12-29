@@ -51,6 +51,23 @@ argument about what the four states remember. This is a way a reader
 can check that a downloaded automaton implements the definition in
 their own paper.
 
+## Why one letter matters
+
+The [H8 location theorem](H8-locations.md) uses the condition
+that two successive paperfolding signs agree. With the library table
+this is `P[k]=P[k+1]`. With the archived one use
+`Old[k+1]=Old[k+2]`. Lean checks [both versions](../Examples/H8Indexing.lean)
+of the same theorem.
+
+For example, at period 8 and `k=1` the proposed start is 10. Comparing
+`Old[1]` with `Old[2]` gives a spurious match. The length-12 block
+cannot have period 8 because H8 at position 10 is 434 and at 18 is 437.
+
+```sh
+lake build Examples.H8Indexing
+lake env lean Tests/H8IndexingAudit.lean
+```
+
 ## Check it
 
 [Download Paperfold.lean](https://raw.githubusercontent.com/corashallit/WalnutLean/main/standalone/Paperfold.lean)

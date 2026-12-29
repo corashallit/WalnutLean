@@ -30,6 +30,9 @@ interval $[2tp,(2t+2)p)$, for every $t\ge0$.
 [Classification](../Examples/Hankel.lean) ·
 [Counting and least period](../Examples/Distribution.lean)
 
+If you use Walnut's paperfolding word for $f$, [check which P.txt you have](Indexing.md#why-one-letter-matters).
+The two versions require different indices in the test for equal signs.
+
 ## How to see it
 
 We ask for all pairs $(i,p)$ with no mismatch between the two copies,
