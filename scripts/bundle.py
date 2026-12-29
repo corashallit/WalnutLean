@@ -21,6 +21,7 @@ TARGETS = {
     'separation': ('Examples.Separation',),
     'paperfold': ('Examples.Paperfold',),
     'mixed': ('Examples.MixedWords',),
+    'sums': ('Examples.Sumsets',),
 }
 
 
@@ -48,7 +49,8 @@ def collect(roots):
 def scoped(src):
     # Generated modules use two resource settings. Limit these to each theorem
     # in a combined file, so they never change the checking of later proofs.
-    opts = re.findall(r'^set_option (?:maxHeartbeats|maxRecDepth) [0-9]+$', src, re.M)
+    opts = list(dict.fromkeys(re.findall(
+        r'^set_option (?:maxHeartbeats|maxRecDepth) [0-9]+$', src, re.M)))
     if not opts:
         return src
     for opt in opts:
@@ -74,6 +76,16 @@ def standalone(proof, theorem):
 
 
 def example(name, body=False):
+    if name == 'sums' and not body:
+        header = """import Std
+
+-- Four sumset calculations of Bell, Lidbetter and Shallit, arXiv:1804.07996.
+-- Read Examples.DigitSums for the definitions and Examples.Sumsets at the end
+-- for the proofs that use the generated Walnut results.
+-- https://github.com/corashallit/WalnutLean/blob/main/docs/Sums.md"""
+        return bundle(TARGETS[name], header) + ''.join(
+            report('Examples.Sumsets.'+t) for t in ('atLeastAsManyZeros', 'moreOnes',
+                'oneDoesNotSuffice', 'missed', 'unbounded', 'totallyBalanced'))
     if name == 'mixed' and not body:
         return bundle(TARGETS[name]) + ''.join(
             report('Examples.MixedWords.'+t)

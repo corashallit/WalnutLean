@@ -1,0 +1,6 @@
+{"file": "Papers/thm2.txt", "word": "GE", "archived": 6, "completed": 6, "table_sha256": "72fd04aa6094a2163ad542785ceb9618078222010ce587412b2348daa8bddca4", "short_budget": "pass"}
+{"file": "Papers/thm5.txt", "word": "QQ", "archived": 12, "completed": 12, "table_sha256": "f0fb959da31203640e3e5921ce43573155c0274937d226e31a1765c6f8a0618d", "short_budget": "timeout"}
+{"file": "Papers/thm7.txt", "word": "OV", "archived": 7, "completed": 8, "table_sha256": "78d5b5a4f99d424b97f001c3eb6b30fff24e11253758b71592656c636dc2eec5", "short_budget": "pass"}
+{"file": "Papers/thm9.txt", "word": "LT", "archived": 1, "completed": 1, "table_sha256": "0bf69f2244e1f5c98d684d7ff74d09ba010c3f342a80267945c9b8ebb8f44317", "short_budget": "pass"}
+{"file": "Papers/thm12.txt", "word": "GT", "archived": 13, "completed": 13, "table_sha256": "e5a74886cdb50c5edf53654ac0d277acde0353045cce3df5029f0d250813e898", "short_budget": "timeout"}
+{"file": "Papers/thm15.txt", "word": "TB", "archived": 11, "completed": 11, "table_sha256": "9f20225b8ba9b8df700ee376917464ad07ffe2ca78d5a9d96f4eaa1e90bfa48e", "short_budget": "pass"}
