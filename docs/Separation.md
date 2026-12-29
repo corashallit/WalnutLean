@@ -161,7 +161,7 @@ lake build Examples.Shift100
 lake env lean Tests/Shift100Audit.lean
 ```
 
-To repeat the search, use the [pinned Walnut version](../README.md#regenerate-the-example-optional).
+To repeat the search, use the [pinned Walnut version](Guide.md#regenerate-the-example-optional).
 This also checks that the generated proof matches the saved file.
 
 ```sh

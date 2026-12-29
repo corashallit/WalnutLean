@@ -89,7 +89,7 @@ and [GT](https://cs.uwaterloo.ca/~shallit/Papers/thm12.txt), which timed out.
 Matching an archived answer and verifying its mathematical meaning
 are separate tests.
 
-To regenerate, use the [pinned stock Walnut](../README.md#regenerate-the-example-optional).
+To regenerate, use the [pinned stock Walnut](Guide.md#regenerate-the-example-optional).
 The first command downloads the files in the frozen manifest and checks
 their hashes. The second extracts data from the worksheets and regenerates
 the four proofs. It checks the archived answer of each of the six against

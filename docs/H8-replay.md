@@ -38,7 +38,7 @@ We checked this file on both Lean 4.19.0 and 4.33.1.
 
 ## Regenerate the proofs with Walnut
 
-Use Python 3.12 and a [built copy of stock Walnut](../README.md#regenerate-the-example-optional)
+Use Python 3.12 and a [built copy of stock Walnut](Guide.md#regenerate-the-example-optional)
 alongside this checkout. For just the square test, use `for n in 0; do`.
 
 ```sh

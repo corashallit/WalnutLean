@@ -131,7 +131,7 @@ lake build Examples.Bulk4
 lake env lean Tests/BulkAudit.lean
 ```
 
-With [stock Walnut](../README.md#regenerate-the-example-optional), Python
+With [stock Walnut](Guide.md#regenerate-the-example-optional), Python
 3.12 and NumPy (tested with 2.3.5), reproduce the same proof from a
 locally generated big table. This avoids asking Walnut to export a
 million states again. The proof includes the table, so the local table

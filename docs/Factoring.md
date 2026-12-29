@@ -74,7 +74,7 @@ lake build Examples.Guard48
 lake env lean Tests/FactoringAudit.lean
 ```
 
-To generate new proofs with [stock Walnut](../README.md#regenerate-the-example-optional),
+To generate new proofs with [stock Walnut](Guide.md#regenerate-the-example-optional),
 start with the small example. The second command does only the factored
 calculation and compares its proof to the checked-in file.
 

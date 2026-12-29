@@ -76,7 +76,7 @@ and the stated substitutions in stock Walnut
 
 ## Repeat the check
 
-With the pinned [Walnut build](../README.md#regenerate-the-example-optional)
+With the pinned [Walnut build](Guide.md#regenerate-the-example-optional)
 and Python 3, use the public files listed in [the manifest](../benchmarks/papers.sha256).
 
 ```sh

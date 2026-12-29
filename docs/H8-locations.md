@@ -102,7 +102,7 @@ ELAN_TOOLCHAIN=leanprover/lean4:v4.19.0 python3 scripts/bridge.py build/HankelEi
 
 ## Regenerate with stock Walnut
 
-Use the [same build](../README.md#regenerate-the-example-optional) as
+Use the [same build](Guide.md#regenerate-the-example-optional) as
 for Thue–Morse and the [published H8 automaton](https://cs.uwaterloo.ca/~shallit/Papers/H8.txt).
 
 ```sh

@@ -85,7 +85,7 @@ lake build Examples.Paperfold
 lake env lean Tests/PaperfoldAudit.lean
 ```
 
-To regenerate, start with the [pinned Walnut checkout](../README.md#regenerate-the-example-optional).
+To regenerate, start with the [pinned Walnut checkout](Guide.md#regenerate-the-example-optional).
 Save the archived file under a different name. It is encoded in UTF-16.
 Its SHA-256 before conversion is
 `3cef7eb88092ef6d2afe48ec13fa466ffbda16479aec8014b0b318a5df3e03aa`.
